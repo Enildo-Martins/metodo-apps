@@ -12,7 +12,7 @@ Os comandos com `npx` precisam do Node.js (`winget install OpenJS.NodeJS.LTS`).
 | [frontend-design](https://github.com/anthropics/skills) (Anthropic) | Obriga a escolher uma direção visual antes de escrever interface | Plano / Desenvolvimento | ver repo | `npx skills add https://github.com/anthropics/skills --skill frontend-design` |
 | [Impeccable](https://github.com/pbakaus/impeccable) (Paul Bakaus) | Revisa e dá acabamento: `/impeccable critique`, `audit`, `polish` — regras contra padrões típicos de IA | Revisar | Apache-2.0 | `/plugin marketplace add pbakaus/impeccable` e depois `/plugin install impeccable` |
 | [Context7](https://context7.com) | Documentação atualizada de bibliotecas, menos API inventada | Desenvolvimento | ver site | Adicionar o servidor MCP `https://mcp.context7.com/mcp` nas configurações de conectores |
-| [ccusage](https://github.com/ryoppippi/ccusage) | Mostra onde os tokens foram gastos | Sempre | MIT | `npx ccusage@latest` |
+| [ccusage](https://github.com/ccusage/ccusage) | Mostra onde os tokens foram gastos | Sempre | MIT | `npx ccusage@latest` |
 | [gitleaks](https://github.com/gitleaks/gitleaks) | Acha segredos no código e no histórico do Git | Revisar | MIT | `winget install Gitleaks.Gitleaks` |
 
 ## Talvez (testar antes de adotar)

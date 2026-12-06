@@ -78,7 +78,7 @@ Nenhum código foi copiado; as ideias abaixo inspiraram o processo.
 | [Spec Kit](https://github.com/github/spec-kit) | GitHub | Constituição e passo de esclarecer dúvidas antes de planejar | MIT |
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Fission AI | Mudanças em arquivos próprios que atualizam a spec ao terminar | MIT |
 | [Kiro specs](https://kiro.dev/docs/specs/) | AWS | Requisitos no formato EARS e o modo rápido | — |
-| [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | BMad Code | Trilhas por tamanho de projeto | MIT |
+| [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | BMad Code | Trilhas por tamanho de projeto | ver repositório |
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | Brainstorming por perguntas e tarefas pequenas por subagente | MIT |
 | [Agent OS](https://github.com/buildermethods/agent-os) | Builder Methods | Usar o plan mode nativo e guardar padrões em skills | MIT |
 | [Boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices) | Anthropic | Fluxo explorar → planejar → codar → commitar | — |
