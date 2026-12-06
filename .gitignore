@@ -1,0 +1,18 @@
+# Saídas locais
+out/
+*.log
+
+# Segredos
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Sistema
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

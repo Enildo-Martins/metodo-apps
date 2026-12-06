@@ -1,0 +1,20 @@
+node_modules/
+dist/
+build/
+out/
+.next/
+.vite/
+coverage/
+*.log
+npm-debug.log*
+
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Sistema
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

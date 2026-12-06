@@ -1,0 +1,34 @@
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+out/
+coverage/
+
+# Android
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+*.mobileprovision
+
+# Segredos
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+
+# Sistema
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

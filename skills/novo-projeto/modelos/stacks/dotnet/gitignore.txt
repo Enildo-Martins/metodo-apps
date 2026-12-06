@@ -1,0 +1,28 @@
+# Build
+bin/
+obj/
+out/
+publish/
+artifacts/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# App instalado localmente
+app/
+
+# Segredos
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.snk
+appsettings.*.local.json
+
+# Sistema
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

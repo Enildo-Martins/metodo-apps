@@ -1,0 +1,14 @@
+{
+  "name": "metodo-apps",
+  "owner": {
+    "name": "Enildo Martins",
+    "url": "https://github.com/Enildo-Martins"
+  },
+  "plugins": [
+    {
+      "name": "metodo-apps",
+      "source": "./",
+      "description": "Metodologia enxuta para criar apps com o Claude Code, da ideia à entrega."
+    }
+  ]
+}
