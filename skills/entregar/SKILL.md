@@ -17,7 +17,7 @@ Push, Release e qualquer coisa pública **só com o OK explícito do usuário** 
 - Atualize o número onde a stack guarda (`.csproj` `<Version>`, `package.json`, `pyproject.toml`, `pubspec.yaml`).
 - `CHANGELOG.md`: mova "Não lançado" para `## [X.Y.Z] - AAAA-MM-DD` com Adicionado / Alterado / Corrigido.
 
-## 3. README (em português, seguindo o CLAUDE.md)
+## 3. README (em português, seguindo o AGENTS.md)
 Nome e descrição + print/GIF, funcionalidades, como instalar e usar (comandos prontos), estrutura, **créditos** (tabela:
 projeto/biblioteca/ícone/fonte, link, autor, uso, licença — inclua as referências do `docs/PESQUISA.md`), licença.
 Em fork: deixe claro o que é do autor original e o que foi alterado.

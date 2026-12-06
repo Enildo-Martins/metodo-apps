@@ -56,7 +56,7 @@ dados, regras e restrições. Toda dúvida vira `[?]` e é perguntada antes de s
 ### 2. Planejamento
 Feito em plan mode, no Opus. Stack, arquitetura, decisões com o porquê, **direção visual** (cores, fontes,
 espaçamentos, referências — para o app não ter cara de IA) e tarefas pequenas, cada uma com **como conferir**. O plano
-é checado contra o `CLAUDE.md` (a "constituição").
+é checado contra o `AGENTS.md` (a "constituição", lida pelo Claude Code e pelo Antigravity).
 
 ### 3. Desenvolvimento
 Branch `feat/...`. Uma tarefa por vez, feita pelo agente `implementador` (Sonnet), que devolve um resumo curto.
@@ -90,8 +90,22 @@ diz quem faz o quê.
 - Na conversa principal: modelo **`opusplan`** (Opus no plan mode, Sonnet na execução) ou troque com `/model` por fase.
 - Não usamos a variável `CLAUDE_CODE_SUBAGENT_MODEL`: ela pode sobrepor o modelo definido em cada agente.
 
+### Gemini e Antigravity (cota do Google AI Pro)
+Quem tem o plano Google AI Pro ganha uma segunda cota — de Gemini **e** de Claude, dentro do Antigravity. A
+metodologia usa essa cota de três formas:
+
+| Forma | Como | Quando |
+|---|---|---|
+| **Delegar ao Gemini** | Agente `executor-gemini` (Haiku) chama a CLI `agy -p` do Antigravity e relata o resultado | Tarefas `(G)` do plano, pesquisa do `/reaproveitar`, segunda opinião no `/revisar` |
+| **Trocar de ferramenta** | Abrir a pasta do projeto no Antigravity e pedir `processo` — as mesmas skills estão em `~/.gemini/config/skills` e o estado em `docs/` | Quando a cota do Claude acabar, ou para usar o Claude Opus/Sonnet da cota do Google |
+| **Regras compartilhadas** | `AGENTS.md` é lido pelos dois; o `CLAUDE.md` só faz `@AGENTS.md` | Sempre |
+
+Regras: o Claude sempre lê o diff do Gemini antes do commit; nunca dois agentes editando os mesmos arquivos ao mesmo
+tempo; nunca `--dangerously-skip-permissions`. Na revisão, o Gemini trabalha numa cópia descartável do repositório
+(`git worktree`), porque o modo `plan` do `agy` não devolve resposta em modo headless. `agy usage` mostra a cota.
+
 ## 4. Economia de tokens sem perder qualidade
-- `CLAUDE.md` curto; regras ocasionais moram nas skills (só carregam quando usadas).
+- `AGENTS.md`/`CLAUDE.md` curtos; regras ocasionais moram nas skills (só carregam quando usadas).
 - `/clear` entre fases: o estado está em `docs/`, não na conversa.
 - Subagentes devolvem **conclusões**, não despejos de arquivo.
 - Ler só o trecho necessário de arquivos grandes; usar busca antes de abrir.
@@ -99,6 +113,7 @@ diz quem faz o quê.
 - Medir com `ccusage` em vez de achar.
 
 ## 5. Regras que valem sempre
-- Nada de segredo no Git nem no contexto: o hook `protege-segredos` bloqueia ler/editar `.env`, `.pfx`, `.p12`, chaves.
+- Nada de segredo no Git nem no contexto: o hook `protege-segredos` bloqueia ler/editar `.env`, `.pfx`, `.p12`, chaves
+  (no Claude Code e no Antigravity). Ele cobre as ferramentas de arquivo, não comandos de terminal como `cat .env`.
 - Skills/plugins de terceiros: ler antes de instalar, fixar versão, preferir fontes oficiais ou muito usadas.
 - Push, Release, repositório público e mensagens só com o OK do dono do projeto.

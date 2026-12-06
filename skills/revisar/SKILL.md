@@ -17,7 +17,12 @@ Chame o agente **`verificador`** com o caminho da SPEC (ou da mudança) e como r
 tabela requisito → atendido / não atendido / não verificável, com evidência. Corrija os "não atendidos".
 
 ## 3. Revisão de código
-Rode `/code-review` sobre a branch. Corrija os achados importantes; ignore estilo se não houver regra no CLAUDE.md.
+Rode `/code-review` sobre a branch. Corrija os achados importantes; ignore estilo se não houver regra no AGENTS.md.
+
+**Segunda opinião (Gemini):** se o agente `executor-gemini` existir, peça a ele (modo `revisar`) uma revisão de
+`git diff main...HEAD` procurando bugs, casos não tratados e requisitos da SPEC esquecidos. Um modelo diferente pega
+erros diferentes. Confira cada achado antes de corrigir — descarte os que não se confirmam.
+No Antigravity, `/code-review` e `/security-review` não existem: faça a revisão você mesmo com o mesmo foco.
 
 ## 4. Segurança
 1. `/security-review`.

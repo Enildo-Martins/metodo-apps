@@ -29,4 +29,7 @@ Olhe só a existência e o cabeçalho dos arquivos (não leia tudo):
 Em 2–4 linhas: trilha, fase atual, o que falta nela e o comando do próximo passo. Se o contexto da conversa estiver
 grande, sugira `/clear` antes da próxima fase (o estado está em `docs/`).
 
+Se a cota do Claude estiver acabando, lembre que qualquer fase pode continuar no **Antigravity**: abrir a pasta do
+projeto lá e pedir `processo` (as mesmas skills estão instaladas e o estado está em `docs/`).
+
 A metodologia completa está em `docs/METODOLOGIA.md` do repositório metodo-apps.
