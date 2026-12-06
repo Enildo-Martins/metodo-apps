@@ -11,6 +11,9 @@ Objetivo: não reinventar o que já existe, e não herdar um projeto ruim.
 1. Leia `docs/IDEIA.md` (problema, MVP, plataforma, restrições).
 2. Chame o agente **`pesquisador`** com: o problema em uma frase, os itens do MVP, a plataforma e as restrições.
    Peça a lista de 3 a 5 candidatos já avaliados. Ele coleta e avalia; você não precisa abrir cada repositório.
+   **Em paralelo**, se o agente `executor-gemini` existir, peça a ele (modo `pesquisar`) a mesma busca: o Gemini
+   pesquisa no Google com outra visão e gasta a cota do Google. Junte as duas listas, sem duplicar, e confira com
+   `gh repo view` os candidatos que só o Gemini achou antes de recomendá-los.
 3. Com o resultado, decida o veredito pela tabela:
 
 | Veredito | Condições |
@@ -24,7 +27,7 @@ Objetivo: não reinventar o que já existe, e não herdar um projeto ruim.
 5. Apresente ao usuário: tabela dos candidatos + veredito + o que isso muda no trabalho. Peça aprovação.
 6. Depois de aprovado:
    - **Usar como está:** explique como instalar/configurar e encerre o fluxo.
-   - **Fork e melhorar:** siga o CLAUDE.md (`gh repo fork`, `origin` = fork, `upstream` = original), mantenha a licença
+   - **Fork e melhorar:** siga o AGENTS.md (`gh repo fork`, `origin` = fork, `upstream` = original), mantenha a licença
      original e registre nos créditos o que é do autor. A `/spec` descreverá só as mudanças.
    - **Biblioteca** ou **do zero:** siga para `/spec`. Os projetos parecidos entram nos créditos se servirem de referência.
 

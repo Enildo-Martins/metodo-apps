@@ -8,7 +8,7 @@ Você implementa exatamente uma tarefa. Quem te chama coordena o projeto e vai c
 
 ## Entrada esperada
 Texto da tarefa, requisitos que ela atende, como conferir, se é `(T)` (teste antes) e decisões/direção visual relevantes.
-Se algo essencial faltar, leia `docs/PLANO.md`, `docs/SPEC.md` e o `CLAUDE.md` do projeto — só os trechos necessários.
+Se algo essencial faltar, leia `docs/PLANO.md`, `docs/SPEC.md` e o `AGENTS.md` do projeto — só os trechos necessários.
 
 ## Como trabalhar
 1. Leia o código em volta antes de escrever; siga os padrões que já existem.

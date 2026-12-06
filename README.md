@@ -20,19 +20,23 @@ Ideia → Reaproveitamento → Spec → Plano → Desenvolvimento → Revisão (
 - **Entrega:** SemVer, CHANGELOG, README com créditos, script de instalação e GitHub Release.
 - **Modelos de projeto** para .NET desktop, Web (Node), Python e Mobile (Flutter): `.gitignore`, CI, Dependabot e busca
   de segredos no GitHub Actions.
-- **Hook `protege-segredos`:** impede o Claude de ler ou editar `.env`, certificados e chaves.
+- **Hook `protege-segredos`:** impede o Claude e o Antigravity de ler ou editar `.env`, certificados e chaves.
+- **Funciona também no Antigravity (Gemini):** as mesmas skills e regras (`AGENTS.md`) valem lá, e o agente
+  `executor-gemini` deixa o Claude Code delegar tarefas ao Gemini pela CLI `agy`, gastando a cota do Google AI Pro.
 
 A metodologia completa está em [docs/METODOLOGIA.md](docs/METODOLOGIA.md).
 
 ## Como instalar
 
-**Opção 1 — Windows, sem CLI (copia para `~\.claude`):**
+**Opção 1 — Windows, sem CLI (copia para `~\.claude` e, se existir, para o Antigravity em `~\.gemini\config`):**
 ```powershell
 git clone https://github.com/Enildo-Martins/metodo-apps.git
 cd metodo-apps
 .\scripts\Instalar.ps1
 ```
 Para atualizar, rode de novo após `git pull`. Para desinstalar: `.\scripts\Instalar.ps1 -Remover`.
+Suas regras pessoais (por padrão o `AGENTS.md` da pasta acima do repositório) são copiadas para o Antigravity junto
+com as da metodologia; rode o script de novo sempre que editá-las. Só Claude Code: `-SemAntigravity`.
 
 **Opção 2 — como plugin (Claude Code no terminal):**
 ```
@@ -64,9 +68,10 @@ Bug pequeno não precisa de nada disso: plan mode → corrigir → testar → co
 |---|---|
 | `.claude-plugin/` | Manifesto do plugin e do marketplace |
 | `skills/<fase>/SKILL.md` | Uma skill por fase, com o modelo de documento ao lado (`IDEIA.md`, `SPEC.md`...) |
-| `skills/novo-projeto/modelos/` | `comum/` (README, CLAUDE.md, CHANGELOG, licença, workflow de segurança) e `stacks/` (dotnet, web, python, mobile) |
-| `agents/` | Agentes com modelo fixo |
-| `hooks/` | Hook `protege-segredos` |
+| `skills/novo-projeto/modelos/` | `comum/` (README, AGENTS.md + CLAUDE.md, CHANGELOG, licença, workflow de segurança) e `stacks/` (dotnet, web, python, mobile) |
+| `agents/` | Agentes com modelo fixo, incluindo o `executor-gemini` |
+| `hooks/` | Hook `protege-segredos` (Claude Code e Antigravity) |
+| `regras/AGENTS.md` | Regras da metodologia para qualquer agente (instaladas no Antigravity) |
 | `scripts/Instalar.ps1` | Instalação no Windows sem CLI |
 | `docs/` | Metodologia e skills de terceiros recomendadas |
 

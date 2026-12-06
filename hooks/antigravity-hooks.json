@@ -1,0 +1,16 @@
+{
+  "metodo-apps-protege-segredos": {
+    "PreToolUse": [
+      {
+        "matcher": ".*file.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"<CAMINHO>/protege-segredos.sh\" --antigravity",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,14 +1,23 @@
-﻿# Instala o metodo-apps no Claude Code deste PC (pasta ~\.claude), sem precisar da CLI.
+﻿# Instala o metodo-apps no Claude Code (~\.claude) e no Antigravity (~\.gemini\config) deste PC, sem precisar da CLI.
+# Claude Code:
 # - Copia as skills para ~\.claude\skills e os agentes para ~\.claude\agents
 # - Copia o hook protege-segredos e registra em ~\.claude\settings.json (com backup)
+# Antigravity (se ~\.gemini existir):
+# - Copia as skills para ~\.gemini\config\skills e os agentes (como referência) para ~\.gemini\config\metodo-apps\agents
+# - Grava as regras em ~\.gemini\config\AGENTS.md (regras do metodo + suas regras pessoais)
+# - Registra o hook protege-segredos em ~\.gemini\config\hooks.json
 #
 # Uso:
-#   .\scripts\Instalar.ps1            instala ou atualiza
-#   .\scripts\Instalar.ps1 -Remover   desinstala
-#   .\scripts\Instalar.ps1 -Forcar    sobrescreve skills/agentes de mesmo nome que não vieram daqui
+#   .\scripts\Instalar.ps1                     instala ou atualiza (rode de novo depois de editar suas regras)
+#   .\scripts\Instalar.ps1 -Remover            desinstala
+#   .\scripts\Instalar.ps1 -Forcar             sobrescreve itens de mesmo nome que não vieram daqui
+#   .\scripts\Instalar.ps1 -SemAntigravity     instala só no Claude Code
+#   .\scripts\Instalar.ps1 -RegrasPessoais X   arquivo de regras pessoais (padrão: ..\AGENTS.md, a pasta-mãe dos projetos)
 param(
     [switch]$Remover,
-    [switch]$Forcar
+    [switch]$Forcar,
+    [switch]$SemAntigravity,
+    [string]$RegrasPessoais
 )
 $ErrorActionPreference = 'Stop'
 
@@ -21,7 +30,53 @@ $settings   = Join-Path $claude 'settings.json'
 $marca      = '.metodo-apps'          # arquivo que marca o que foi instalado por este script
 $utf8SemBom = New-Object System.Text.UTF8Encoding($false)
 
+$gemini       = Join-Path $env:USERPROFILE '.gemini'
+$agConfig     = Join-Path $gemini 'config'
+$agSkills     = Join-Path $agConfig 'skills'
+$agMetodo     = Join-Path $agConfig 'metodo-apps'
+$agRegras     = Join-Path $agConfig 'AGENTS.md'
+$agHooks      = Join-Path $agConfig 'hooks.json'
+$agChaveHook  = 'metodo-apps-protege-segredos'
+$marcaRegras  = '<!-- metodo-apps:regras -->'
+$usarAntigravity = (Test-Path $gemini) -and -not $SemAntigravity
+if (-not $RegrasPessoais) { $RegrasPessoais = Join-Path (Split-Path -Parent $raiz) 'AGENTS.md' }
+
 function Write-Passo($texto) { Write-Host "  $texto" -ForegroundColor Gray }
+
+function Install-Skills($origem, $destino) {
+    New-Item -ItemType Directory -Force $destino | Out-Null
+    foreach ($skill in Get-ChildItem $origem -Directory) {
+        $alvo = Join-Path $destino $skill.Name
+        if ((Test-Path $alvo) -and -not (Test-Path (Join-Path $alvo $marca)) -and -not $Forcar) {
+            Write-Warning "Já existe uma skill '$($skill.Name)' em $destino que não é do metodo-apps. Pulei (use -Forcar)."
+            continue
+        }
+        if (Test-Path $alvo) { Remove-Item $alvo -Recurse -Force }
+        Copy-Item $skill.FullName $alvo -Recurse
+        [IO.File]::WriteAllText((Join-Path $alvo $marca), "Instalado por metodo-apps a partir de $raiz`n", $utf8SemBom)
+        Write-Passo "skill $($skill.Name)"
+    }
+}
+
+function Remove-Skills($destino) {
+    foreach ($skill in Get-ChildItem (Join-Path $raiz 'skills') -Directory) {
+        $alvo = Join-Path $destino $skill.Name
+        if (Test-Path (Join-Path $alvo $marca)) { Remove-Item $alvo -Recurse -Force; Write-Passo "skill $($skill.Name)" }
+    }
+}
+
+function Read-Json($caminho) {
+    if (Test-Path $caminho) {
+        $texto = [IO.File]::ReadAllText($caminho)
+        if ($texto.Trim()) { return ($texto | ConvertFrom-Json) }
+    }
+    return New-Object PSObject
+}
+
+function Save-Json($cfg, $caminho) {
+    if (Test-Path $caminho) { Copy-Item $caminho "$caminho.bak" -Force }
+    [IO.File]::WriteAllText($caminho, (ConvertTo-Json -InputObject $cfg -Depth 30), $utf8SemBom)
+}
 
 function Read-Settings {
     if (Test-Path $settings) {
@@ -65,7 +120,24 @@ if ($Remover) {
     }
     if (Test-Path $destHook) { Remove-Item $destHook -Recurse -Force; Write-Passo 'hook protege-segredos' }
     if (Test-Path $settings) { $cfg = Read-Settings; Remove-HookMetodo $cfg; Save-Settings $cfg }
-    Write-Host "Pronto. Reinicie as sessões do Claude Code." -ForegroundColor Green
+
+    if (Test-Path $agConfig) {
+        Write-Host "Removendo do Antigravity..." -ForegroundColor Cyan
+        Remove-Skills $agSkills
+        if (Test-Path $agMetodo) { Remove-Item $agMetodo -Recurse -Force; Write-Passo 'agentes e hook' }
+        if ((Test-Path $agRegras) -and ([IO.File]::ReadAllText($agRegras) -match [regex]::Escape($marcaRegras))) {
+            Remove-Item $agRegras -Force; Write-Passo 'regras AGENTS.md'
+        }
+        if (Test-Path $agHooks) {
+            $hk = Read-Json $agHooks
+            if ($hk.PSObject.Properties.Name -contains $agChaveHook) {
+                $hk.PSObject.Properties.Remove($agChaveHook)
+                if (@($hk.PSObject.Properties).Count -eq 0) { Remove-Item $agHooks -Force } else { Save-Json $hk $agHooks }
+                Write-Passo 'hook em hooks.json'
+            }
+        }
+    }
+    Write-Host "Pronto. Reinicie as sessões do Claude Code e do Antigravity." -ForegroundColor Green
     return
 }
 
@@ -122,6 +194,47 @@ $cfg.hooks.PreToolUse = @($cfg.hooks.PreToolUse) + $entrada
 Save-Settings $cfg
 Write-Passo "hook protege-segredos registrado em $settings"
 
+# ---------------------------------------------------------------- Antigravity
+if ($usarAntigravity) {
+    Write-Host "Instalando no Antigravity em $agConfig" -ForegroundColor Cyan
+    Install-Skills (Join-Path $raiz 'skills') $agSkills
+
+    # Agentes (referência para as skills) e hook
+    $agAgents = Join-Path $agMetodo 'agents'
+    New-Item -ItemType Directory -Force $agAgents | Out-Null
+    Copy-Item (Join-Path $raiz 'agents\*.md') $agAgents -Force
+    Copy-Item $hookOrigem (Join-Path $agMetodo 'protege-segredos.sh') -Force
+    Write-Passo "agentes de referência em $agAgents"
+
+    # Regras globais: metodologia + regras pessoais
+    if ((Test-Path $agRegras) -and -not $Forcar -and
+        ([IO.File]::ReadAllText($agRegras) -notmatch [regex]::Escape($marcaRegras))) {
+        Write-Warning "Já existe $agRegras que não é do metodo-apps. Pulei as regras (use -Forcar para sobrescrever)."
+    } else {
+        $regras = [IO.File]::ReadAllText((Join-Path $raiz 'regras\AGENTS.md'))
+        if (Test-Path $RegrasPessoais) {
+            $regras += "`n`n<!-- Regras pessoais copiadas de $RegrasPessoais. Edite lá e rode o Instalar.ps1 de novo. -->`n`n"
+            $regras += [IO.File]::ReadAllText($RegrasPessoais)
+            Write-Passo "regras pessoais de $RegrasPessoais"
+        }
+        [IO.File]::WriteAllText($agRegras, $regras, $utf8SemBom)
+        Write-Passo "regras em $agRegras"
+    }
+
+    # Hook no hooks.json global (objeto com hooks nomeados)
+    $hookAg = (Join-Path $agMetodo 'protege-segredos.sh') -replace '\\', '/'
+    $modelo = [IO.File]::ReadAllText((Join-Path $raiz 'hooks\antigravity-hooks.json')) -replace '<CAMINHO>/protege-segredos.sh', $hookAg
+    $novo = ($modelo | ConvertFrom-Json).$agChaveHook
+    $hk = Read-Json $agHooks
+    if ($hk.PSObject.Properties.Name -contains $agChaveHook) { $hk.PSObject.Properties.Remove($agChaveHook) }
+    $hk | Add-Member -NotePropertyName $agChaveHook -NotePropertyValue $novo
+    Save-Json $hk $agHooks
+    Write-Passo "hook protege-segredos registrado em $agHooks"
+} elseif (-not $SemAntigravity) {
+    Write-Passo "Antigravity não encontrado (~\.gemini). Pulei essa parte."
+}
+
 Write-Host ""
 Write-Host "Pronto. Abra uma sessão nova do Claude Code e digite /processo ou /novo-projeto." -ForegroundColor Green
+if ($usarAntigravity) { Write-Host "No Antigravity, abra uma conversa nova e peça 'processo' ou 'novo-projeto'." -ForegroundColor Green }
 Write-Host "Skills de terceiros recomendadas: docs\SKILLS-TERCEIROS.md" -ForegroundColor Green

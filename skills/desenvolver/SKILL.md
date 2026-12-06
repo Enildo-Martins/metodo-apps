@@ -15,11 +15,18 @@ trabalho repetitivo no Sonnet.
 
 ## Ciclo por tarefa
 1. Pegue a primeira `- [ ]` do arquivo.
-2. Chame o agente **`implementador`** com: texto da tarefa, requisitos citados (cole os `R`/`C` da SPEC ou da mudança),
-   como conferir, se é `(T)`, e as decisões/direção visual relevantes do PLANO. Peça um resumo curto de volta.
-   - Tarefas independentes e que não mexem nos mesmos arquivos podem ir para implementadores em paralelo.
+2. Escolha o executor e passe: texto da tarefa, requisitos citados (cole os `R`/`C` da SPEC ou da mudança), como
+   conferir, se é `(T)`, e as decisões/direção visual relevantes do PLANO. Peça um resumo curto de volta.
+   - Tarefa marcada `(G)` → agente **`executor-gemini`** (modo `implementar`), que usa a cota do Google. Se ele responder
+     "sem cota" ou "agy não encontrado", use o `implementador`.
+   - Demais tarefas → agente **`implementador`** (Sonnet).
+   - Tarefas independentes e que não mexem nos mesmos arquivos podem rodar em paralelo — exceto duas do Gemini
+     ao mesmo tempo na mesma pasta.
+   - **No Antigravity** (sem esses subagentes): faça a tarefa você mesmo seguindo `agents/implementador.md`.
 3. Confira você mesmo o critério "Conferir" (rode o teste/comando; para interface, abra o app quando possível).
-   Se falhar, devolva ao implementador com o erro exato. Depois de 2 falhas, pare e analise você (ou troque para Opus).
+   Se falhar, devolva ao mesmo executor com o erro exato. Depois de 2 falhas, passe a tarefa para o `implementador`
+   (se estava no Gemini) ou analise você mesmo / troque para Opus.
+   **Trabalho do Gemini:** leia o diff inteiro (`git diff`) antes de aceitar; desfaça o que fugir da tarefa.
 4. Commit pequeno em português no imperativo (`Adiciona ...`, `Corrige ...`), marque `- [x]` no arquivo e
    inclua o arquivo no mesmo commit.
 5. Siga para a próxima. A cada ~5 tarefas, diga em uma linha o progresso.

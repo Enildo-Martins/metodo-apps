@@ -26,7 +26,7 @@ Data: <AAAA-MM-DD>
 - Evitar: <padrões genéricos de IA que não queremos>
 
 ## Tarefas
-<!-- (T) = teste antes do código. Cada tarefa diz como conferir. -->
+<!-- (T) = teste antes do código. (G) = pode ir para o Gemini. Cada tarefa diz como conferir. -->
 - [ ] **T1** — Esqueleto que compila e abre. *Conferir:* <comando> roda sem erro. (R—)
 - [ ] **T2** (T) — <...>. *Conferir:* <teste>. (R1)
 
