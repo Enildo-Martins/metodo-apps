@@ -64,7 +64,8 @@ Sem achados de gravidade alta ou média → pule para "Resultado". Baixa gravida
 pendência aceita.
 
 1. **Corrigir:** passe ao `executor-agy` (modo `corrigir`; Gemini para achados simples e mecânicos, Claude do
-   Antigravity para os demais) ou ao `implementador` (achados de segurança ou sem cota no agy) **só a lista
+   Antigravity para os demais) ou ao `implementador` (achados de segurança, ou quando o agy responder `SEM COTA NO AGY` — siga a mesma regra do
+   `/desenvolver`: descartar o que ficou pela metade e pausar o agy até a hora indicada) **só a lista
    de achados abertos** da rodada, com `arquivo:linha` e como provar. Regras para quem corrige:
    - corrigir exclusivamente os itens listados — nada de refatoração ou melhoria extra;
    - para cada item com lógica: teste que falha primeiro, depois a correção;

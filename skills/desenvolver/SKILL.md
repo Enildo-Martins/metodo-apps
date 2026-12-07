@@ -22,9 +22,19 @@ A cota do Claude Code fica para coordenar, revisar diffs e as tarefas que precis
 | sem marca | `executor-agy`, modo `implementar` | Claude Sonnet do Antigravity (cota do Google) |
 | `(C)` | `implementador` | Sonnet do Claude Code |
 
-- `executor-agy` respondeu "sem cota no agy" ou "agy não encontrado" → `implementador`.
-- Mesma tarefa falhou 2 vezes no `executor-agy` → `implementador`. Falhou 2 vezes no `implementador` → analise você
-  mesmo ou troque para Opus.
+- **Cota do Google acabou → volta para o Claude Code, sem gastar tentativa:**
+  - resposta começa com `SEM COTA NO AGY até <hora>` → mande a tarefa ao `implementador`;
+  - resposta começa com `SEM COTA NO AGY (interrompido) até <hora>` → a tarefa parou no meio. Descarte o que ela
+    deixou (a pasta estava limpa antes: `git restore --staged --worktree .` e `git clean -fd`, só na pasta/cópia
+    daquela tarefa) e mande ao `implementador` do zero;
+  - nos dois casos, avise em uma linha ("cota do Google esgotada até <hora>; seguindo no Claude Code") e **pause o
+    agy até essa hora**: as próximas tarefas vão direto para o `implementador`, sem chamar o `executor-agy`. Passada
+    a hora, volte a usar o agy normalmente.
+- `agy não encontrado` → tudo no `implementador` pelo resto da sessão.
+- Mesma tarefa falhou 2 vezes no `executor-agy` (por erro da tarefa, não de cota) → `implementador`. Falhou 2 vezes no
+  `implementador` → analise você mesmo ou troque para Opus.
+- Reserva: o `executor-agy` deixa 10% de cada cota do Google sem usar, para você usar o Antigravity na mão. Para
+  guardar mais, diga ao chamar: "reserva: 25%".
 - **No Antigravity** (sem esses subagentes): faça a tarefa você mesmo seguindo `agents/implementador.md`.
 
 O que passar ao executor: texto da tarefa, requisitos citados (cole os `R`/`C` da SPEC ou da mudança), como conferir,
@@ -36,7 +46,9 @@ o agy só roda os comandos liberados um a um. Se ele voltar com "comando negado"
 Tarefas seguidas que **não dependem uma da outra e não mexem nos mesmos arquivos** podem rodar juntas, cada uma na sua
 cópia do repositório:
 1. Para cada tarefa: `git worktree add ../.mutirao-wt/<projeto>-T<n> -b tarefa/T<n>` (a partir da branch atual).
-2. Dispare os executores (em segundo plano), cada um com a pasta da sua cópia.
+2. Dispare os executores (em segundo plano), cada um com a pasta da sua cópia. Se um deles voltar sem cota, os
+   outros do lote que também voltarem assim seguem a mesma regra (descartar o que ficou na cópia e passar ao
+   `implementador`).
 3. Ao voltar cada resultado: confira e faça o commit **dentro da cópia** (passos 3–4 do ciclo abaixo).
 4. Na branch principal: `git merge --no-ff tarefa/T<n>` uma por vez. Conflito → pare e resolva com o usuário.
 5. Limpe: `git worktree remove ../.mutirao-wt/<projeto>-T<n>` e `git branch -d tarefa/T<n>`.

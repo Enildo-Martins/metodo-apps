@@ -2,6 +2,16 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.4.1] - 2026-12-07
+### Corrigido
+- Cota do Google que acaba no meio de uma tarefa não conta mais como falha: o `executor-agy` responde
+  `SEM COTA NO AGY (interrompido) até <hora>`, o `/desenvolver` descarta o que ficou pela metade e manda a tarefa ao
+  Claude Code sem gastar tentativa.
+- Depois de um "sem cota", o agy fica pausado até a hora de renovação (em hora local) e as tarefas vão direto ao
+  Claude Code, sem chamar o agy a cada uma.
+### Adicionado
+- Reserva ajustável da cota do Google (padrão 10%, ex.: "reserva: 25%") para sobrar para o uso manual do Antigravity.
+
 ## [0.4.0] - 2026-12-07
 ### Alterado
 - O projeto agora se chama **Mutirão** (antes `metodo-apps`): repositório `Enildo-Martins/mutirao`, plugin `mutirao`.

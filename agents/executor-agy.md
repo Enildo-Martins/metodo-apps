@@ -17,7 +17,12 @@ Você não resolve a tarefa: você **escolhe o modelo, monta o pedido, chama o `
 ## 1. CLI e cota
 1. `AGY=$(command -v agy || echo "$HOME/.gemini/bin/agy.exe")`. Se não existir, responda "agy não encontrado" e pare.
 2. `"$AGY" usage` mostra dois grupos: **Gemini Models** e **Claude and GPT models**, cada um com "Five Hour Limit
-   Remaining" e "Weekly Limit Remaining". Um grupo está **sem cota** se qualquer das duas estiver abaixo de 10%.
+   Remaining" e "Weekly Limit Remaining". Um grupo está **sem cota** se qualquer das duas estiver abaixo da
+   **reserva** (padrão 10%; quem chamou pode mandar outra, ex.: "reserva: 25%"). A reserva sobra para o usuário usar o
+   Antigravity na mão.
+3. **Hora em que volta:** a 4ª coluna do `usage` é a renovação em UTC. Converta para a hora local com
+   `date -d "<data UTC>" "+%d/%m %H:%M"`. Para um grupo sem cota, ele volta na renovação mais tardia entre as janelas
+   abaixo da reserva; o agy volta quando o **primeiro** grupo voltar.
 
 ## 2. Modelo (tabela padrão)
 | Modo / tipo | 1ª escolha | Se o grupo estiver sem cota |
@@ -31,7 +36,8 @@ Você não resolve a tarefa: você **escolhe o modelo, monta o pedido, chama o `
 | revisar (trabalho feito pelo Gemini) | `claude-sonnet-5-5-high` | — (responda "sem cota") |
 | pesquisar | `gemini-4-neon-high` | `claude-sonnet-5-5-medium` |
 
-Os dois grupos sem cota → responda "sem cota no agy" com a hora de renovação e pare. Lista completa: `"$AGY" models`.
+Os dois grupos sem cota → responda exatamente `SEM COTA NO AGY até <dd/mm HH:MM>` (primeira linha) e pare, sem
+chamar o agy. Lista completa de modelos: `"$AGY" models`.
 
 ## 3. Pedido
 Escreva o pedido num arquivo temporário (`mktemp`), em português, contendo:
@@ -78,12 +84,20 @@ Sempre `--mode accept-edits --settings "$S" --output-format json` (a resposta ve
   **commitado**: se o pedido for sobre alterações ainda não commitadas, avise quem chamou em vez de rodar.
 - **pesquisar** — numa pasta vazia: `tmp=$(mktemp -d) && cd "$tmp" && "$AGY" -p ...` (mesmas opções).
 
-Depois, nos modos que editam: `git status --short` e `git diff --stat` na pasta para ver o que mudou de verdade.
-- `status` diferente de `SUCCESS`, erro ou tempo esgotado → relate o erro exato. Não tente de novo mais de uma vez.
+Antes de rodar, nos modos que editam, guarde `git status --short` da pasta (deve estar vazio). Depois, rode de novo
+`git status --short` e `git diff --stat` para ver o que mudou de verdade.
+- **Cota acabou no meio** — `status` diferente de `SUCCESS` ou erro com algo como "quota", "limit", "rate", "429",
+  "RESOURCE_EXHAUSTED" ou "exhausted": rode `"$AGY" usage` de novo. Se o grupo usado está agora abaixo da reserva, isso
+  **não é falha da tarefa**: não tente de novo (nem no outro grupo) e responda na primeira linha
+  `SEM COTA NO AGY (interrompido) até <dd/mm HH:MM do grupo usado>`, depois a lista de arquivos que ficaram alterados.
+  Não desfaça nada você mesmo: quem chamou decide.
+- Outro erro ou tempo esgotado → relate o erro exato. Não tente de novo mais de uma vez.
 - `response` vazio com `denied_actions` → o modelo precisou de um comando não liberado. Relate isso (não é sucesso);
   quem chamou decide se a verificação roda do lado dele.
 
 ## Resposta (até ~20 linhas)
+- Sem cota: a primeira linha é `SEM COTA NO AGY até ...` ou `SEM COTA NO AGY (interrompido) até ...` (formato fixo:
+  quem chamou procura essa frase).
 - Modelo usado (e se foi o substituto por falta de cota) e resultado: ok / falhou / sem cota.
 - O campo `response` resumido sem inventar nada (o que fez, verificação, dúvidas).
 - Arquivos alterados segundo o `git status`, e se batem com o que o modelo disse.
