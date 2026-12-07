@@ -15,6 +15,8 @@
   validação, tratamento de erro, segurança ou acessibilidade. Fugiu do plano? Avise, não decida sozinho.
 - Revisões ficam em `docs/revisoes/`; o ciclo de correção tem no máximo 3 rodadas antes de voltar ao usuário.
 - Merge só depois de atualizar a branch com a `main` e rodar os testes nela; conflito de Git nunca é resolvido sozinho.
+- **RTK** (se instalado) resume a saída de comandos. Resumo não é prova: quando a decisão depender da saída completa
+  (falha de teste, aviso, linha que "não existe"), rode `rtk proxy <comando>`. `git diff`/`git show` ficam inteiros.
 
 ## Agentes citados nas skills
 As skills mandam chamar os agentes `explorador`, `pesquisador`, `implementador`, `verificador` e `executor-agy`.

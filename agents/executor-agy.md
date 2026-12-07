@@ -55,7 +55,8 @@ Escreva o pedido num arquivo temporário (`mktemp`), em português, contendo:
 - **revisar/pesquisar:** "Não edite nenhum arquivo; só analise e responda."; em **revisar**, também: "Liste só achados
   concretos e verificáveis, cada um com arquivo:linha, gravidade (alta/média/baixa) e como provar.";
 - sempre: "Para ler o código use as suas ferramentas de leitura e busca de arquivos. No terminal só estes comandos
-  estão liberados, e só se digitados exatamente assim: <lista de comandos liberados>." (ver passo 4);
+  estão liberados, e só se digitados exatamente assim, sem acrescentar argumento, caminho ou ponto:
+  <lista de comandos liberados, cada um entre crases>." (ver passo 4);
 - "Ao final, responda em até 15 linhas: o que fez, arquivos alterados, verificação (PASSOU/FALHOU + comando +
   evidência), dúvidas."
 
@@ -67,8 +68,14 @@ No modo `-p`, todo comando de terminal que não estiver liberado é **negado** (
 - implementar/corrigir: também os comandos do "como conferir" da tarefa, copiados exatamente (ex.: `dotnet test`,
   `npm test`, `pytest`), e o comando de build do projeto, se a tarefa disser qual é.
 
+**Com o RTK instalado** (`command -v rtk` acha algo), o plugin dele no Antigravity reescreve `git status` para
+`rtk git status` **antes** da checagem de permissão. Por isso libere **as duas formas** de cada comando:
+`command(git status --short)` e `command(rtk git status --short)`. (`git diff` e `git show` ficam de fora da reescrita
+na configuração do RTK do Mutirão, mas liberar as duas formas não faz mal.)
+
 Passe a lista só para esta execução (não é salva em lugar nenhum):
-`S='{"permissions":{"allow":["command(git status --short)","command(dotnet test)"]}}'` → `--settings "$S"`.
+`S='{"permissions":{"allow":["command(git status --short)","command(rtk git status --short)","command(dotnet test)","command(rtk dotnet test)"]}}'`
+→ `--settings "$S"`.
 Nunca libere `git push`, `git reset`, `git checkout`, comandos de apagar arquivos, instalar pacotes ou acessar a rede,
 nem use `--dangerously-skip-permissions`, `--mode auto` ou o modo padrão (sem `--mode`): nesses o agy pode rodar
 qualquer comando, inclusive apagar arquivos e fazer push.

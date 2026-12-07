@@ -82,6 +82,9 @@ rode de novo após `git pull`; para desinstalar, `-Remover`; só Claude Code, `-
 **Opcional, para usar a cota do Google:** Antigravity com o plano Google AI Pro e a CLI
 `agy` no `PATH` (`agy usage` mostra a cota). Veja também as [skills de terceiros recomendadas](docs/SKILLS-TERCEIROS.md).
 
+**Opcional, para o agente ler menos saída de terminal:** [RTK](docs/RTK.md), que resume `git status`, build e testes
+no Claude Code e no Antigravity. O guia traz a configuração que o Mutirão exige (diff sempre inteiro).
+
 ## Como usar
 Abra o Claude Code numa pasta vazia e digite `/novo-projeto`. Daí em diante, `/processo` sempre diz o próximo passo.
 
@@ -131,6 +134,8 @@ Nenhum código foi copiado; as ideias abaixo inspiraram o processo.
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | Brainstorming por perguntas e tarefas pequenas por subagente | MIT |
 | [orcaADE-superpowers-skills](https://github.com/vnmartinez/orcaADE-superpowers-skills) | vnmartinez | Ciclo de correção com limite de 3 rodadas, revisor de outro fornecedor, 6 critérios SWEBOK para requisitos e merge com testes antes | MIT |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | Dietrich Gebert | Regra do "mínimo, mas completo" e as seções "Deixado de fora" / "Risco conhecido" | ver repositório |
+| [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit) | Matheus Gomes | Indicação do RTK e cuidados com saída resumida | MIT |
+| [RTK](https://github.com/rtk-ai/rtk) | rtk-ai | Ferramenta opcional recomendada para resumir a saída de comandos (não incluída no repositório) | Apache-2.0 (edição oss) |
 | [Agent OS](https://github.com/buildermethods/agent-os) | Builder Methods | Usar o plan mode nativo e guardar padrões em skills | MIT |
 | [Boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices) | Anthropic | Fluxo explorar → planejar → codar → commitar | — |
 

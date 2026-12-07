@@ -62,6 +62,8 @@ Na dúvida se as tarefas se cruzam, rode em sequência.
    Se falhar, devolva ao mesmo executor com o erro exato (contando a tentativa).
    **Leia o diff** antes de aceitar — inteiro quando veio do agy; desfaça o que fugir da tarefa. Para economizar,
    comece por `git diff --stat` e leia só os arquivos que a tarefa deveria tocar e os que não deveria.
+   Com o **RTK** instalado, `git diff`/`git show` vêm inteiros (excluídos da reescrita); já a saída de testes e build
+   vem resumida — se precisar ver uma falha completa, rode `rtk proxy <comando>`.
    **Em qualquer executor:** o diff tem abstração, opção ou código "para depois" que a tarefa não pediu? Peça para
    tirar. Faltou teste, validação ou tratamento de erro "para ficar menor"? Devolva: isso é tarefa inacabada.
    Se o executor relatou divergência do plano, decida com o usuário (ou registre nas Notas, se for trivial).

@@ -13,6 +13,7 @@ Os comandos com `npx` precisam do Node.js (`winget install OpenJS.NodeJS.LTS`).
 | [Impeccable](https://github.com/pbakaus/impeccable) (Paul Bakaus) | Revisa e dá acabamento: `/impeccable critique`, `audit`, `polish` — regras contra padrões típicos de IA | Revisar | Apache-2.0 | `/plugin marketplace add pbakaus/impeccable` e depois `/plugin install impeccable` |
 | [Context7](https://context7.com) | Documentação atualizada de bibliotecas, menos API inventada | Desenvolvimento | ver site | Adicionar o servidor MCP `https://mcp.context7.com/mcp` nas configurações de conectores |
 | [ccusage](https://github.com/ccusage/ccusage) | Mostra onde os tokens foram gastos | Sempre | MIT | `npx ccusage@latest` |
+| [RTK](https://github.com/rtk-ai/rtk) (edição oss) | Resume a saída de `git`, build e testes antes de o agente ler (Claude Code e Antigravity) | Desenvolvimento / Revisão | Apache-2.0 | Ver [RTK.md](RTK.md) — exige excluir `git diff`/`git show` da reescrita |
 | [gitleaks](https://github.com/gitleaks/gitleaks) | Acha segredos no código e no histórico do Git | Revisar | MIT | `winget install Gitleaks.Gitleaks` |
 
 ## Talvez (testar antes de adotar)

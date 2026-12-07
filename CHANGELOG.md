@@ -2,6 +2,17 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.0] - 2026-12-07
+### Adicionado
+- Suporte opcional ao [RTK](https://github.com/rtk-ai/rtk) (edição oss), que resume a saída de `git`, build e testes no
+  Claude Code e no Antigravity. Guia em `docs/RTK.md`, com a configuração exigida: `git diff` e `git show` ficam
+  fora da reescrita, porque o resumo do RTK corta linhas alteradas e a revisão precisa do diff inteiro.
+### Alterado
+- `executor-agy` libera cada comando nas duas formas (`npm test` e `rtk npm test`), já que o plugin do RTK no
+  Antigravity reescreve antes da checagem de permissão; e pede que os comandos sejam digitados sem acrescentar nada.
+- Regra "resumo não é prova": quando a decisão depende da saída completa, usar `rtk proxy <comando>` (regras
+  compartilhadas, `/desenvolver` e `verificador`).
+
 ## [0.4.1] - 2026-12-07
 ### Corrigido
 - Cota do Google que acaba no meio de uma tarefa não conta mais como falha: o `executor-agy` responde

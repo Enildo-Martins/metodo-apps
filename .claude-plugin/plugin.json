@@ -1,6 +1,6 @@
 {
   "name": "mutirao",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Mutirão: Claude Code e Gemini construindo apps juntos, da ideia ao Release. Skills por fase (ideia, reaproveitamento, spec, plano, desenvolvimento, revisão, entrega), tarefas delegadas ao Antigravity para gastar a cota do Google AI Pro, revisão cruzada entre fornecedores e hook de segredos.",
   "author": {
     "name": "Enildo Martins",

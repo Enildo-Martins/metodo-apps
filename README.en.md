@@ -82,6 +82,9 @@ Copies skills and agents to `~\.claude` and, if present, to Antigravity (`~\.gem
 **Optional, to use the Google quota:** Antigravity with a Google AI Pro plan and the `agy` CLI on your `PATH`
 (`agy usage` shows the quota).
 
+**Optional, to cut terminal output:** [RTK](docs/RTK.md) (guide in Portuguese) condenses `git status`, builds and
+tests in Claude Code and Antigravity; Mutirão requires excluding `git diff`/`git show` from rewriting.
+
 ## Usage
 Open Claude Code in an empty folder and type `/novo-projeto`. From then on, `/processo` always tells you the next step.
 
@@ -104,7 +107,7 @@ Small bug? Skip all of this: plan mode → fix → test → commit.
 Ideas (no code copied) from [Spec Kit](https://github.com/github/spec-kit), [OpenSpec](https://github.com/Fission-AI/OpenSpec),
 [Kiro specs](https://kiro.dev/docs/specs/), [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD),
 [Superpowers](https://github.com/obra/superpowers), [orcaADE-superpowers-skills](https://github.com/vnmartinez/orcaADE-superpowers-skills),
-[ponytail](https://github.com/DietrichGebert/ponytail), [Agent OS](https://github.com/buildermethods/agent-os) and
+[ponytail](https://github.com/DietrichGebert/ponytail), [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit), [Agent OS](https://github.com/buildermethods/agent-os) and
 [Claude Code best practices](https://code.claude.com/docs/en/best-practices). Details in the [Portuguese README](README.md#créditos).
 
 ## License
