@@ -26,8 +26,9 @@ Data: <AAAA-MM-DD>
 - Evitar: <padrões genéricos de IA que não queremos>
 
 ## Tarefas
-<!-- (T) = teste antes do código. (G) = pode ir para o Gemini. Cada tarefa diz como conferir.
-     Ao concluir: marque [x] e acrescente "feito: claude|gemini, N tentativa(s)". -->
+<!-- (T) = teste antes do código. Executor: sem marca = Claude do Antigravity, (G) = Gemini, (C) = Claude Code.
+     Cada tarefa diz como conferir.
+     Ao concluir: marque [x] e acrescente "feito: gemini|claude-agy|claude, N tentativa(s)". -->
 - [ ] **T1** — Esqueleto que compila e abre. *Conferir:* <comando> roda sem erro. (R—)
 - [ ] **T2** (T) — <...>. *Conferir:* <teste>. (R1)
 

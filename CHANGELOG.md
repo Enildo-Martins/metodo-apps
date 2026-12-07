@@ -2,6 +2,25 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.4.0] - 2026-12-07
+### Alterado
+- O projeto agora se chama **Mutirão** (antes `metodo-apps`): repositório `Enildo-Martins/mutirao`, plugin `mutirao`.
+  O `Instalar.ps1` remove sozinho o que a versão antiga instalou com o nome velho.
+- **Cota do Google primeiro:** tarefas do plano sem marca vão para o Claude Sonnet 5.5 do Antigravity, `(G)` para o
+  Gemini e só `(C)` para o Claude Code. Spec e plano podem ser feitos no Antigravity com o Claude Opus 5.5.
+- O agente `executor-gemini` virou `executor-agy`: escolhe entre Gemini e o Claude do Antigravity conforme a tarefa e a
+  cota (`agy usage`), troca de grupo quando um acaba e usa `--output-format json`.
+- Revisão cruzada considera `claude-agy` como Claude: o Gemini revisa o que o Claude fez (nos dois lugares) e vice-versa.
+### Adicionado
+- `executor-agy` com os modos `corrigir`, `explorar` (mapear código) e `documentar` (README, CHANGELOG, notas).
+- `/desenvolver` roda até 3 tarefas independentes em paralelo, cada uma num `git worktree`.
+- `/processo` e `/desenvolver` mostram a cota restante do Google.
+- README de vitrine (diagrama do fluxo, selos, tabela de quem faz o quê) e versão em inglês (`README.en.md`).
+### Corrigido
+- O agy sem interface negava todo comando de terminal (o Gemini editava, mas não rodava testes nem `git`). Agora o
+  `executor-agy` libera, só naquela execução (`--settings`), exatamente os comandos de verificação da tarefa e alguns
+  `git` de leitura. Continua proibido `--dangerously-skip-permissions`, e também o modo padrão, que roda qualquer comando.
+
 ## [0.3.0] - 2026-12-07
 Ideias trazidas do [orcaADE-superpowers-skills](https://github.com/vnmartinez/orcaADE-superpowers-skills) e do ponytail.
 ### Adicionado

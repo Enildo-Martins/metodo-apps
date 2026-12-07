@@ -1,12 +1,13 @@
 ---
 name: spec
-description: Fase 1 da metodologia metodo-apps. Escreve docs/SPEC.md com requisitos testáveis ("Quando X, o app deve Y"), telas, dados e regras, marcando dúvidas como [?] e perguntando até não sobrar nenhuma. Use depois de /reaproveitar, ou quando o usuário pedir para especificar, detalhar requisitos ou escrever a spec de um app.
+description: Fase 1 da metodologia Mutirão. Escreve docs/SPEC.md com requisitos testáveis ("Quando X, o app deve Y"), telas, dados e regras, marcando dúvidas como [?] e perguntando até não sobrar nenhuma. Use depois de /reaproveitar, ou quando o usuário pedir para especificar, detalhar requisitos ou escrever a spec de um app.
 ---
 
 # Especificação (fase 1)
 
 Objetivo: descrever **o que** o app faz de forma que dê para testar. Ainda sem decidir tecnologia.
 Melhor modelo para esta fase: Opus (julgamento). Se a conversa estiver no Sonnet, sugira `/model opus` ou `opusplan`.
+Para poupar a cota do Claude Code, esta fase pode ser feita no **Antigravity com o Claude Opus 5.5** (cota do Google).
 
 ## Passos
 1. Leia `docs/IDEIA.md` e `docs/PESQUISA.md`.

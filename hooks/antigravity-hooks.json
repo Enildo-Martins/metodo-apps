@@ -1,5 +1,5 @@
 {
-  "metodo-apps-protege-segredos": {
+  "mutirao-protege-segredos": {
     "PreToolUse": [
       {
         "matcher": ".*file.*",

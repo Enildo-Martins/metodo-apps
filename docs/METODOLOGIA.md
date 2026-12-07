@@ -1,10 +1,13 @@
-# Metodologia metodo-apps
+# Mutirão — a metodologia
 
 Processo enxuto para criar apps com o Claude Code e agentes de IA. Junta o que funciona nas metodologias conhecidas
 (Spec Kit, OpenSpec, Kiro, BMAD, Superpowers, Agent OS e o fluxo oficial do Claude Code) sem a burocracia delas.
 
 **Ideia central:** tudo que importa fica em arquivo (`docs/`), cada fase termina com algo verificável, você aprova nas
-paradas certas e cada tarefa roda no modelo mais barato que a faz bem.
+paradas certas e cada tarefa roda no modelo mais barato que a faz bem — **gastando primeiro a cota do Google AI Pro**
+(Gemini e o Claude do Antigravity) e deixando a cota do Claude Code para coordenar e revisar.
+
+O nome vem do **mutirão**: muita gente (aqui, vários agentes) trabalhando junto numa obra só, cada um no que faz melhor.
 
 ---
 
@@ -67,11 +70,12 @@ no projeto, depois a biblioteca padrão, depois dependência já instalada, por 
 solução, nunca no acabamento: teste, validação, tratamento de erro, segurança e acessibilidade sempre ficam.
 
 ### 3. Desenvolvimento
-Branch `feat/...`. Uma tarefa por vez, feita pelo agente `implementador` (Sonnet), que devolve um resumo curto com
-`PASSOU`/`FALHOU` e a evidência. Se precisou fugir do plano, ele avisa em vez de decidir sozinho.
+Branch `feat/...`. Cada tarefa vai para o executor da sua marca (ver "Cota do Google primeiro": por padrão o
+`executor-agy`; `(C)` vai para o `implementador`), e tarefas independentes podem rodar em paralelo. O executor devolve
+um resumo curto com `PASSOU`/`FALHOU` e a evidência. Se precisou fugir do plano, ele avisa em vez de decidir sozinho.
 Teste escrito **antes** do código onde houver lógica de negócio; interface é conferida abrindo o app.
 Commit pequeno em português ao fim de cada tarefa, e a tarefa é marcada no PLANO com quem fez e em quantas tentativas
-(`feito: gemini, 2 tentativas`).
+(`feito: gemini, 2 tentativas` / `feito: claude-agy, 1 tentativa`).
 
 ### 4–5. Testes e segurança (`/revisar`)
 1. Testes automáticos e build.
@@ -107,19 +111,28 @@ diz quem faz o quê.
 - Na conversa principal: modelo **`opusplan`** (Opus no plan mode, Sonnet na execução) ou troque com `/model` por fase.
 - Não usamos a variável `CLAUDE_CODE_SUBAGENT_MODEL`: ela pode sobrepor o modelo definido em cada agente.
 
-### Gemini e Antigravity (cota do Google AI Pro)
-Quem tem o plano Google AI Pro ganha uma segunda cota — de Gemini **e** de Claude, dentro do Antigravity. A
-metodologia usa essa cota de três formas:
+### Cota do Google primeiro (Gemini e Antigravity)
+Quem tem o plano Google AI Pro ganha uma segunda cota, separada da do Claude Code, com dois grupos: **Gemini** e
+**Claude and GPT** (Claude Sonnet 5.5 e Opus 5.5 dentro do Antigravity). O Mutirão gasta essa cota primeiro:
 
-| Forma | Como | Quando |
+| Trabalho | Quem faz | Cota |
 |---|---|---|
-| **Delegar ao Gemini** | Agente `executor-gemini` (Haiku) chama a CLI `agy -p` do Antigravity e relata o resultado | Tarefas `(G)` do plano, pesquisa do `/reaproveitar`, segunda opinião no `/revisar` |
-| **Trocar de ferramenta** | Abrir a pasta do projeto no Antigravity e pedir `processo` — as mesmas skills estão em `~/.gemini/config/skills` e o estado em `docs/` | Quando a cota do Claude acabar, ou para usar o Claude Opus/Sonnet da cota do Google |
-| **Regras compartilhadas** | `AGENTS.md` é lido pelos dois; o `CLAUDE.md` só faz `@AGENTS.md` | Sempre |
+| Tarefa do plano sem marca | `executor-agy` → Claude Sonnet 5.5 do Antigravity | Google (Claude) |
+| Tarefa `(G)`: mecânica, bem definida, tela web | `executor-agy` → Gemini | Google (Gemini) |
+| Tarefa `(C)`: arquitetura, segurança, dados sensíveis | `implementador` (Sonnet) | Claude Code |
+| Mapear código, escrever README/CHANGELOG, pesquisar | `executor-agy` (modos `explorar`, `documentar`, `pesquisar`) | Google |
+| Revisão de segunda opinião | `executor-agy` modo `revisar`, sempre de **outro fornecedor** de quem fez | Google |
+| Spec e plano (julgamento) | Opus no Claude Code — ou o Opus 5.5 do Antigravity, abrindo a pasta lá | qualquer uma |
+| Coordenar, ler diffs, decidir | Conversa principal do Claude Code | Claude Code |
 
-Regras: o Claude sempre lê o diff do Gemini antes do commit; nunca dois agentes editando os mesmos arquivos ao mesmo
-tempo; nunca `--dangerously-skip-permissions`. Na revisão, o Gemini trabalha numa cópia descartável do repositório
-(`git worktree`), porque o modo `plan` do `agy` não devolve resposta em modo headless. `agy usage` mostra a cota.
+- O `executor-agy` (Haiku) confere a cota com `agy usage`, escolhe o modelo, chama `agy -p --output-format json` e
+  relata. Grupo sem cota → usa o outro grupo; os dois sem cota → o trabalho volta para o Claude Code.
+- Até 3 tarefas independentes rodam **em paralelo**, cada uma numa cópia do repositório (`git worktree`), e são
+  juntadas na branch uma de cada vez.
+- O Claude sempre lê o diff antes do commit; nunca dois agentes editando os mesmos arquivos na mesma pasta; nunca
+  `--dangerously-skip-permissions`. Explorar e revisar rodam numa cópia descartável, então nada muda no projeto.
+- **Trocar de ferramenta:** qualquer fase pode continuar no Antigravity (abrir a pasta e pedir `processo`); as mesmas
+  skills estão em `~/.gemini/config/skills`, o estado em `docs/` e as regras no `AGENTS.md` lido pelos dois.
 
 ## 4. Economia de tokens sem perder qualidade
 - `AGENTS.md`/`CLAUDE.md` curtos; regras ocasionais moram nas skills (só carregam quando usadas).

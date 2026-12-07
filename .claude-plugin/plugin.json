@@ -1,13 +1,22 @@
 {
-  "name": "metodo-apps",
-  "version": "0.3.0",
-  "description": "Metodologia enxuta para criar apps com o Claude Code: ideia, reaproveitamento de open source, spec, plano, desenvolvimento, revisão (testes, segurança, visual) e entrega, com agentes de modelo fixo para economizar tokens.",
+  "name": "mutirao",
+  "version": "0.4.0",
+  "description": "Mutirão: Claude Code e Gemini construindo apps juntos, da ideia ao Release. Skills por fase (ideia, reaproveitamento, spec, plano, desenvolvimento, revisão, entrega), tarefas delegadas ao Antigravity para gastar a cota do Google AI Pro, revisão cruzada entre fornecedores e hook de segredos.",
   "author": {
     "name": "Enildo Martins",
     "url": "https://github.com/Enildo-Martins"
   },
-  "homepage": "https://github.com/Enildo-Martins/metodo-apps",
-  "repository": "https://github.com/Enildo-Martins/metodo-apps",
+  "homepage": "https://github.com/Enildo-Martins/mutirao",
+  "repository": "https://github.com/Enildo-Martins/mutirao",
   "license": "MIT",
-  "keywords": ["metodologia", "spec-driven", "workflow", "agentes", "pt-br"]
+  "keywords": [
+    "metodologia",
+    "spec-driven",
+    "workflow",
+    "agentes",
+    "gemini",
+    "antigravity",
+    "multi-agente",
+    "pt-br"
+  ]
 }

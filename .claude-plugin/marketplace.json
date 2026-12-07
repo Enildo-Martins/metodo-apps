@@ -1,14 +1,14 @@
 {
-  "name": "metodo-apps",
+  "name": "mutirao",
   "owner": {
     "name": "Enildo Martins",
     "url": "https://github.com/Enildo-Martins"
   },
   "plugins": [
     {
-      "name": "metodo-apps",
+      "name": "mutirao",
       "source": "./",
-      "description": "Metodologia enxuta para criar apps com o Claude Code, da ideia à entrega."
+      "description": "Mutirão: Claude Code e Gemini construindo apps juntos, da ideia ao Release."
     }
   ]
 }

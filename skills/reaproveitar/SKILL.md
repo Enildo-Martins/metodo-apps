@@ -1,6 +1,6 @@
 ---
 name: reaproveitar
-description: Fase 0.5 da metodologia metodo-apps. Pesquisa se já existe projeto open source, app ou biblioteca que resolve a ideia e dá um veredito — usar como está, fazer fork e melhorar, usar como biblioteca ou criar do zero — em docs/PESQUISA.md. Use depois de /ideia, ou sempre que o usuário perguntar se já existe algo pronto, se vale reaproveitar um projeto do GitHub ou se deve criar do zero.
+description: Fase 0.5 da metodologia Mutirão. Pesquisa se já existe projeto open source, app ou biblioteca que resolve a ideia e dá um veredito — usar como está, fazer fork e melhorar, usar como biblioteca ou criar do zero — em docs/PESQUISA.md. Use depois de /ideia, ou sempre que o usuário perguntar se já existe algo pronto, se vale reaproveitar um projeto do GitHub ou se deve criar do zero.
 ---
 
 # Reaproveitamento (fase 0.5)
@@ -11,7 +11,7 @@ Objetivo: não reinventar o que já existe, e não herdar um projeto ruim.
 1. Leia `docs/IDEIA.md` (problema, MVP, plataforma, restrições).
 2. Chame o agente **`pesquisador`** com: o problema em uma frase, os itens do MVP, a plataforma e as restrições.
    Peça a lista de 3 a 5 candidatos já avaliados. Ele coleta e avalia; você não precisa abrir cada repositório.
-   **Em paralelo**, se o agente `executor-gemini` existir, peça a ele (modo `pesquisar`) a mesma busca: o Gemini
+   **Em paralelo**, se o agente `executor-agy` existir, peça a ele (modo `pesquisar`) a mesma busca: o Gemini
    pesquisa no Google com outra visão e gasta a cota do Google. Junte as duas listas, sem duplicar, e confira com
    `gh repo view` os candidatos que só o Gemini achou antes de recomendá-los.
 3. Com o resultado, decida o veredito pela tabela:

@@ -1,6 +1,6 @@
 ---
 name: revisar
-description: Fases 4 e 5 da metodologia metodo-apps (testes e segurança). Roda build e testes, usa o agente verificador para conferir cada requisito da SPEC ou critério da mudança, faz /code-review, /security-review, busca segredos com gitleaks e, se houver interface, revisão visual. Os achados viram uma lista numerada em docs/revisoes/ e são corrigidos num ciclo de no máximo 3 rodadas. Use quando o desenvolvimento terminar, antes de merge ou entrega, ou quando o usuário pedir para testar, revisar, checar segurança ou corrigir os achados de uma revisão.
+description: Fases 4 e 5 da metodologia Mutirão (testes e segurança). Roda build e testes, usa o agente verificador para conferir cada requisito da SPEC ou critério da mudança, faz /code-review, /security-review, busca segredos com gitleaks e, se houver interface, revisão visual. Os achados viram uma lista numerada em docs/revisoes/ e são corrigidos num ciclo de no máximo 3 rodadas. Use quando o desenvolvimento terminar, antes de merge ou entrega, ou quando o usuário pedir para testar, revisar, checar segurança ou corrigir os achados de uma revisão.
 ---
 
 # Revisão: testes e segurança (fases 4–5)
@@ -34,12 +34,15 @@ tabela requisito → atendido / parcial / não atendido / não verificável, com
 vira achado.
 
 ## 3. Revisão de código (com revisor de outro fornecedor)
-Quem escreveu não deve ser o único a revisar. Veja no PLANO (ou na mudança) quem fez cada tarefa (`feito:`).
-- Rode `/code-review` sobre a branch: é a revisão do Claude, e cobre principalmente o que o **Gemini** fez.
-- **Segunda opinião (Gemini):** se o agente `executor-gemini` existir, peça a ele (modo `revisar`) uma revisão de
-  `git diff main...HEAD` procurando bugs, casos não tratados e requisitos da SPEC esquecidos — com foco nos arquivos
-  das tarefas feitas pelo **Claude**. Um modelo diferente pega erros diferentes. Sem cota do Gemini, siga sem ela e
+Quem escreveu não deve ser o único a revisar. Veja no PLANO (ou na mudança) quem fez cada tarefa (`feito:`):
+`claude` e `claude-agy` são o mesmo fornecedor; `gemini` é outro.
+- **Revisão do Gemini (cota do Google):** peça ao `executor-agy` (modo `revisar`, trabalho feito por Claude) uma
+  revisão de `git diff main...HEAD` procurando bugs, casos não tratados e requisitos da SPEC esquecidos — com foco nos
+  arquivos das tarefas `claude` e `claude-agy`. Um modelo diferente pega erros diferentes. Sem cota, siga sem ela e
   anote no relatório.
+- **Revisão do Claude:** rode `/code-review` sobre a branch. Se o Claude Code estiver com pouca cota e houver tarefas
+  `gemini`, peça antes ao `executor-agy` (modo `revisar`, trabalho feito pelo Gemini) e use o `/code-review` só se
+  sobrar dúvida.
 - No Antigravity, `/code-review` e `/security-review` não existem: faça a revisão você mesmo com o mesmo foco,
   olhando principalmente o que **não** foi feito por você.
 
@@ -60,7 +63,8 @@ Quem escreveu não deve ser o único a revisar. Veja no PLANO (ou na mudança) q
 Sem achados de gravidade alta ou média → pule para "Resultado". Baixa gravidade: corrija se for barato, ou anote como
 pendência aceita.
 
-1. **Corrigir:** passe ao `implementador` (ou ao `executor-gemini`, se o achado for simples e mecânico) **só a lista
+1. **Corrigir:** passe ao `executor-agy` (modo `corrigir`; Gemini para achados simples e mecânicos, Claude do
+   Antigravity para os demais) ou ao `implementador` (achados de segurança ou sem cota no agy) **só a lista
    de achados abertos** da rodada, com `arquivo:linha` e como provar. Regras para quem corrige:
    - corrigir exclusivamente os itens listados — nada de refatoração ou melhoria extra;
    - para cada item com lógica: teste que falha primeiro, depois a correção;
