@@ -8,7 +8,8 @@ description: Fases 6 e 7 da metodologia metodo-apps (versão e entrega). Faz mer
 Push, Release e qualquer coisa pública **só com o OK explícito do usuário** nesta conversa.
 
 ## 1. Pré-condições
-- `/revisar` concluído (checklist verde) e `git status` limpo.
+- `/revisar` concluído (relatório em `docs/revisoes/` com `Status: aprovada`, checklist verde) e `git status` limpo.
+  Revisão `escalada` ou ausente → não entregue; volte ao `/revisar` ou pergunte ao usuário.
 - Nenhum segredo no histórico (`gitleaks detect --log-opts="--all" --redact`).
 
 ## 2. Versão
@@ -32,7 +33,11 @@ Em fork: deixe claro o que é do autor original e o que foi alterado.
 - Teste o pacote numa pasta limpa antes de publicar.
 
 ## 5. Git e GitHub
-1. Merge da branch na `main` (`git switch main && git merge --no-ff feat/...`).
+1. Merge da branch na `main`, nesta ordem:
+   1. Na branch: `git fetch` (se houver remote) e `git merge main`, para trazê-la atualizada.
+   2. Conflito? **Pare** e mostre ao usuário os arquivos em conflito; não resolva sozinho.
+   3. Rode build e testes **nessa branch atualizada**. Algo falhou → não faça merge, não crie tag; volte ao `/revisar`.
+   4. Tudo verde: `git switch main && git merge --no-ff feat/...`.
 2. Tag: `git tag -a vX.Y.Z -m "vX.Y.Z"`.
 3. **Pergunte** antes de: `git push --follow-tags` e
    `gh release create vX.Y.Z <arquivos> --title "vX.Y.Z" --notes-file <notas>` (notas = seção do CHANGELOG).

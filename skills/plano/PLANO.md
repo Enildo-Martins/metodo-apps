@@ -26,11 +26,19 @@ Data: <AAAA-MM-DD>
 - Evitar: <padrões genéricos de IA que não queremos>
 
 ## Tarefas
-<!-- (T) = teste antes do código. (G) = pode ir para o Gemini. Cada tarefa diz como conferir. -->
+<!-- (T) = teste antes do código. (G) = pode ir para o Gemini. Cada tarefa diz como conferir.
+     Ao concluir: marque [x] e acrescente "feito: claude|gemini, N tentativa(s)". -->
 - [ ] **T1** — Esqueleto que compila e abre. *Conferir:* <comando> roda sem erro. (R—)
 - [ ] **T2** (T) — <...>. *Conferir:* <teste>. (R1)
 
+## Deixado de fora
+<O que a SPEC não justifica fazer agora, em uma linha.>
+
+## Risco conhecido
+<O que pode dar errado e como perceber, em uma linha.>
+
 ## Revisão (preenchido por /revisar)
+- Relatório: <docs/revisoes/AAAA-MM-DD-branch.md>
 - [ ] Build e testes automáticos
 - [ ] Critérios da SPEC conferidos pelo verificador
 - [ ] /code-review sem pendência importante

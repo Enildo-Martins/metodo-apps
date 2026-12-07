@@ -14,9 +14,14 @@ Data: <AAAA-MM-DD>
 ## Fora desta mudança
 - <...>
 
+## Risco conhecido
+<O que pode dar errado e como perceber, em uma linha.>
+
 ## Tarefas
+<!-- Ao concluir: marque [x] e acrescente "feito: claude|gemini, N tentativa(s)". -->
 - [ ] **T1** (T) — <...>. *Conferir:* <...>. (C1)
 - [ ] **T2** — <...>. *Conferir:* <...>. (C2)
 
 ## Notas
+<!-- Inclua o link do relatório de revisão (docs/revisoes/...). -->
 <Decisões tomadas durante o trabalho.>

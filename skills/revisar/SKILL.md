@@ -1,28 +1,47 @@
 ---
 name: revisar
-description: Fases 4 e 5 da metodologia metodo-apps (testes e segurança). Roda build e testes, usa o agente verificador para conferir cada requisito da SPEC ou critério da mudança, faz /code-review, /security-review, busca segredos com gitleaks e, se houver interface, revisão visual. Use quando o desenvolvimento terminar, antes de merge ou entrega, ou quando o usuário pedir para testar, revisar ou checar segurança.
+description: Fases 4 e 5 da metodologia metodo-apps (testes e segurança). Roda build e testes, usa o agente verificador para conferir cada requisito da SPEC ou critério da mudança, faz /code-review, /security-review, busca segredos com gitleaks e, se houver interface, revisão visual. Os achados viram uma lista numerada em docs/revisoes/ e são corrigidos num ciclo de no máximo 3 rodadas. Use quando o desenvolvimento terminar, antes de merge ou entrega, ou quando o usuário pedir para testar, revisar, checar segurança ou corrigir os achados de uma revisão.
 ---
 
 # Revisão: testes e segurança (fases 4–5)
 
-Rode na ordem; corrija o que for importante antes de passar para o próximo item. Registre o resultado no checklist
-"Revisão" do `docs/PLANO.md` (ou nas Notas da mudança).
+Duas partes: **achar** (passos 1–5, sem corrigir nada no meio) e **corrigir** (ciclo de correção). O resultado fica em
+arquivo, para sobreviver a `/clear` e à troca para o Antigravity.
+
+## Relatório da revisão
+Crie `docs/revisoes/AAAA-MM-DD-<nome-da-branch>.md` (ou continue o mais recente da mesma branch):
+
+```markdown
+# Revisão: <branch>
+Status: em andamento <!-- em andamento | aprovada | escalada -->
+
+## Rodada 1
+| # | Achado | Onde | Gravidade | Origem | Situação |
+|---|---|---|---|---|---|
+| A1 | <problema concreto> | `arquivo:linha` | alta/média/baixa | testes/verificador/code-review/gemini/segurança/visual | aberto |
+```
+
+Cada achado é **concreto e verificável** (o que está errado, onde, como provar). "Melhorar o código" não é achado.
+Estilo só entra se houver regra no AGENTS.md. Achado da segunda opinião só entra depois de você confirmar que é real.
 
 ## 1. Build e testes
 Use o comando do projeto (veja README/PLANO). Exemplos: `dotnet test`, `npm test`, `pytest`, `flutter test`.
-Tudo precisa passar. Teste quebrado não se apaga: corrige-se o código ou, se o teste estava errado, explique por quê.
+Teste quebrado não se apaga: vira achado (corrige-se o código ou, se o teste estava errado, explica-se por quê).
 
 ## 2. Critérios da SPEC
 Chame o agente **`verificador`** com o caminho da SPEC (ou da mudança) e como rodar o app/testes. Ele devolve uma
-tabela requisito → atendido / não atendido / não verificável, com evidência. Corrija os "não atendidos".
+tabela requisito → atendido / parcial / não atendido / não verificável, com evidência. Cada "não atendido" ou "parcial"
+vira achado.
 
-## 3. Revisão de código
-Rode `/code-review` sobre a branch. Corrija os achados importantes; ignore estilo se não houver regra no AGENTS.md.
-
-**Segunda opinião (Gemini):** se o agente `executor-gemini` existir, peça a ele (modo `revisar`) uma revisão de
-`git diff main...HEAD` procurando bugs, casos não tratados e requisitos da SPEC esquecidos. Um modelo diferente pega
-erros diferentes. Confira cada achado antes de corrigir — descarte os que não se confirmam.
-No Antigravity, `/code-review` e `/security-review` não existem: faça a revisão você mesmo com o mesmo foco.
+## 3. Revisão de código (com revisor de outro fornecedor)
+Quem escreveu não deve ser o único a revisar. Veja no PLANO (ou na mudança) quem fez cada tarefa (`feito:`).
+- Rode `/code-review` sobre a branch: é a revisão do Claude, e cobre principalmente o que o **Gemini** fez.
+- **Segunda opinião (Gemini):** se o agente `executor-gemini` existir, peça a ele (modo `revisar`) uma revisão de
+  `git diff main...HEAD` procurando bugs, casos não tratados e requisitos da SPEC esquecidos — com foco nos arquivos
+  das tarefas feitas pelo **Claude**. Um modelo diferente pega erros diferentes. Sem cota do Gemini, siga sem ela e
+  anote no relatório.
+- No Antigravity, `/code-review` e `/security-review` não existem: faça a revisão você mesmo com o mesmo foco,
+  olhando principalmente o que **não** foi feito por você.
 
 ## 4. Segurança
 1. `/security-review`.
@@ -37,6 +56,27 @@ No Antigravity, `/code-review` e `/security-review` não existem: faça a revis�
 3. Procure "cara de IA": gradiente roxo, tudo centralizado, cards idênticos, sombra/borda em tudo, emoji como ícone,
    textos genéricos ("Unlock your potential"). Também: contraste, tamanhos de toque/clique, estados vazio/erro/carregando.
 
+## Ciclo de correção (no máximo 3 rodadas)
+Sem achados de gravidade alta ou média → pule para "Resultado". Baixa gravidade: corrija se for barato, ou anote como
+pendência aceita.
+
+1. **Corrigir:** passe ao `implementador` (ou ao `executor-gemini`, se o achado for simples e mecânico) **só a lista
+   de achados abertos** da rodada, com `arquivo:linha` e como provar. Regras para quem corrige:
+   - corrigir exclusivamente os itens listados — nada de refatoração ou melhoria extra;
+   - para cada item com lógica: teste que falha primeiro, depois a correção;
+   - corrigir a causa uma vez no código compartilhado (procure todos os chamadores) em vez de remendar cada uso;
+   - discordou de um item ou achou impossível? Não pule: explique na resposta.
+2. **Conferir e commitar:** rode os testes, leia o diff, um commit por achado (`Corrige <achado>`).
+3. **Reavaliar:** confira **só** os achados da rodada e o que a correção pode ter quebrado (rode os testes de novo,
+   peça ao `verificador` só os requisitos afetados). Escreva no relatório uma seção `## Rodada N` com: resolvidos,
+   não resolvidos e novos.
+4. **Decidir:**
+   - tudo resolvido → `Status: aprovada`;
+   - ainda há achados e foram menos de 3 rodadas → volte ao passo 1 com a nova lista;
+   - 3 rodadas e ainda há achados → **pare**, marque `Status: escalada` e mostre ao usuário o que sobrou e por quê.
+     Não comece uma quarta rodada nem "zere a contagem" sem o OK dele.
+
 ## Resultado
-Resumo curto: o que passou, o que foi corrigido, o que ficou pendente (e por quê). Marque o checklist.
-Tudo verde → próximo passo `/entregar` (ou merge, na trilha funcionalidade).
+Marque o checklist "Revisão" do `docs/PLANO.md` (ou as Notas da mudança) com o link do relatório. Resumo curto: o que
+passou, o que foi corrigido, o que ficou pendente (e por quê).
+Revisão aprovada → próximo passo `/entregar` (ou merge, na trilha funcionalidade).

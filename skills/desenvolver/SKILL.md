@@ -27,8 +27,13 @@ trabalho repetitivo no Sonnet.
    Se falhar, devolva ao mesmo executor com o erro exato. Depois de 2 falhas, passe a tarefa para o `implementador`
    (se estava no Gemini) ou analise você mesmo / troque para Opus.
    **Trabalho do Gemini:** leia o diff inteiro (`git diff`) antes de aceitar; desfaça o que fugir da tarefa.
-4. Commit pequeno em português no imperativo (`Adiciona ...`, `Corrige ...`), marque `- [x]` no arquivo e
-   inclua o arquivo no mesmo commit.
+   **Em qualquer executor:** o diff tem abstração, opção ou código "para depois" que a tarefa não pediu? Peça para
+   tirar. Faltou teste, validação ou tratamento de erro "para ficar menor"? Devolva: isso é tarefa inacabada.
+   Se o executor relatou divergência do plano, decida com o usuário (ou registre nas Notas, se for trivial).
+4. Commit pequeno em português no imperativo (`Adiciona ...`, `Corrige ...`), marque `- [x]` no arquivo
+   acrescentando quem fez e em quantas tentativas (`feito: claude, 1 tentativa` / `feito: gemini, 2 tentativas`) e
+   inclua o arquivo no mesmo commit. Isso diz ao `/revisar` quem deve revisar o quê e, com o tempo, mostra que tipo
+   de tarefa vale marcar com `(G)`.
 5. Siga para a próxima. A cada ~5 tarefas, diga em uma linha o progresso.
 
 ## Quando parar e perguntar

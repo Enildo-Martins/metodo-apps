@@ -85,6 +85,8 @@ Nenhum código foi copiado; as ideias abaixo inspiraram o processo.
 | [Kiro specs](https://kiro.dev/docs/specs/) | AWS | Requisitos no formato EARS e o modo rápido | — |
 | [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) | BMad Code | Trilhas por tamanho de projeto | ver repositório |
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | Brainstorming por perguntas e tarefas pequenas por subagente | MIT |
+| [orcaADE-superpowers-skills](https://github.com/vnmartinez/orcaADE-superpowers-skills) | vnmartinez | Ciclo de correção com limite de 3 rodadas, revisor de outro fornecedor, 6 critérios SWEBOK para requisitos e merge com testes antes | MIT |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | Dietrich Gebert | Regra do "mínimo, mas completo" e as seções "Deixado de fora" / "Risco conhecido" | ver repositório |
 | [Agent OS](https://github.com/buildermethods/agent-os) | Builder Methods | Usar o plan mode nativo e guardar padrões em skills | MIT |
 | [Boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices) | Anthropic | Fluxo explorar → planejar → codar → commitar | — |
 

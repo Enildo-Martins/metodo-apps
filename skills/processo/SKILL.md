@@ -22,6 +22,8 @@ Olhe só a existência e o cabeçalho dos arquivos (não leia tudo):
 | Sem `PLANO.md`, ou plano com `Status: rascunho` | 2 | `/plano` |
 | `PLANO.md` com tarefas `- [ ]` | 3 | `/desenvolver` |
 | Todas as tarefas `- [x]` e checklist de revisão vazio | 4–5 | `/revisar` |
+| `docs/revisoes/*.md` mais recente com `Status: em andamento` | 4–5 | `/revisar` (continuar o ciclo de correção) |
+| `docs/revisoes/*.md` mais recente com `Status: escalada` | 4–5 | Mostrar ao usuário as pendências e perguntar como seguir |
 | Revisão aprovada | 6–7 | `/entregar` |
 | `docs/mudancas/NNN-*.md` com `Status: em andamento` | Funcionalidade | Continuar essa mudança |
 
