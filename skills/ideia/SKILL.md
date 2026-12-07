@@ -1,6 +1,6 @@
 ---
 name: ideia
-description: Fase 0 da metodologia metodo-apps. Transforma uma ideia solta de app em docs/IDEIA.md (problema, público, MVP, fora do escopo, plataforma) com perguntas curtas, uma de cada vez. Use quando o usuário disser que quer criar um app/site/ferramenta, tiver uma ideia nova, ou depois de /novo-projeto.
+description: Fase 0 da metodologia Mutirão. Transforma uma ideia solta de app em docs/IDEIA.md (problema, público, MVP, fora do escopo, plataforma) com perguntas curtas, uma de cada vez. Use quando o usuário disser que quer criar um app/site/ferramenta, tiver uma ideia nova, ou depois de /novo-projeto.
 ---
 
 # Ideia (fase 0)

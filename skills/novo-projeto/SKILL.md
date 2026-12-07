@@ -1,6 +1,6 @@
 ---
 name: novo-projeto
-description: Cria um projeto novo no padrão metodo-apps — pasta, git init na main, .gitignore e CI da stack (.NET desktop, Web, Python ou Mobile/Flutter), Dependabot, varredura de segredos, licença MIT, README, CHANGELOG, AGENTS.md/CLAUDE.md e docs/ — e segue para /ideia. Use quando o usuário quiser começar um app, site, ferramenta ou projeto novo do zero.
+description: Cria um projeto novo no padrão do Mutirão — pasta, git init na main, .gitignore e CI da stack (.NET desktop, Web, Python ou Mobile/Flutter), Dependabot, varredura de segredos, licença MIT, README, CHANGELOG, AGENTS.md/CLAUDE.md e docs/ — e segue para /ideia. Use quando o usuário quiser começar um app, site, ferramenta ou projeto novo do zero.
 ---
 
 # Novo projeto

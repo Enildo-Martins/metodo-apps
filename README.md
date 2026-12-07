@@ -1,79 +1,123 @@
-# metodo-apps
+<div align="center">
 
-Metodologia enxuta para criar apps com o **Claude Code** e agentes de IA — da ideia à entrega — empacotada como plugin:
-skills para cada fase, agentes com modelo fixo (para não gastar Opus em tarefa de Haiku), modelos de documentos e de
-projeto, e um hook que protege segredos.
+# Mutirão
 
+**Claude Code e Gemini construindo o seu app juntos — da ideia ao Release.**
+Uma metodologia em skills que gasta primeiro a cota do Google AI Pro que está parada e guarda a do Claude para o que importa.
+
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
+[![Versão](https://img.shields.io/github/v/release/Enildo-Martins/mutirao?label=vers%C3%A3o)](https://github.com/Enildo-Martins/mutirao/releases)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](#como-instalar)
+[![Antigravity](https://img.shields.io/badge/Antigravity-Gemini-4285f4)](#claude-e-gemini-em-mutir%C3%A3o)
+[![PT-BR](https://img.shields.io/badge/idioma-pt--BR-009c3b)](README.md)
+
+[English](README.en.md) · [Metodologia completa](docs/METODOLOGIA.md) · [Changelog](CHANGELOG.md)
+
+</div>
+
+> **Mutirão** é quando a vizinhança se junta para erguer uma casa num fim de semana, cada um fazendo o que sabe.
+> Aqui a obra é o seu app e a vizinhança são agentes de IA: Claude Opus planeja, Gemini e Claude Sonnet constroem em
+> paralelo, um revisa o trabalho do outro — e você aprova nas horas certas.
+
+```mermaid
+flowchart LR
+    I[Ideia] --> R[Reaproveitar<br/>já existe pronto?]
+    R --> S[Spec<br/>requisitos testáveis]
+    S --> P[Plano<br/>tarefas + direção visual]
+    P --> D[Desenvolver<br/>tarefas em paralelo]
+    D --> V[Revisar<br/>testes · segurança · visual]
+    V -- achados --> C[Corrigir<br/>até 3 rodadas]
+    C --> V
+    V -- aprovado --> E[Entregar<br/>versão + Release]
 ```
-Ideia → Reaproveitamento → Spec → Plano → Desenvolvimento → Revisão (testes, segurança, visual) → Entrega
-```
 
-## O que faz
-- **Três trilhas** pelo tamanho da mudança: rápida (bug), funcionalidade (projeto existente) e projeto novo.
-- **Reaproveitamento antes de codar:** pesquisa no GitHub e diz se é melhor usar algo pronto, fazer fork, usar uma
-  biblioteca ou criar do zero.
-- **Spec testável** ("Quando X, o app deve Y") e **plano** com direção visual e tarefas pequenas, cada uma com como conferir.
-- **Agentes com o modelo certo:** `explorador` (Haiku), `pesquisador`, `implementador` e `verificador` (Sonnet); Opus só
-  para spec, plano e problemas difíceis.
-- **Revisão completa:** testes, conferência requisito a requisito, `/code-review`, `/security-review`, gitleaks e revisão
-  visual contra "cara de IA".
-- **Entrega:** SemVer, CHANGELOG, README com créditos, script de instalação e GitHub Release.
-- **Modelos de projeto** para .NET desktop, Web (Node), Python e Mobile (Flutter): `.gitignore`, CI, Dependabot e busca
-  de segredos no GitHub Actions.
-- **Hook `protege-segredos`:** impede o Claude e o Antigravity de ler ou editar `.env`, certificados e chaves.
-- **Funciona também no Antigravity (Gemini):** as mesmas skills e regras (`AGENTS.md`) valem lá, e o agente
-  `executor-gemini` deixa o Claude Code delegar tarefas ao Gemini pela CLI `agy`, gastando a cota do Google AI Pro.
+## Por que usar
+- **Não começa do zero à toa.** Antes de codar, pesquisa no GitHub e diz se é melhor usar algo pronto, fazer fork,
+  usar uma biblioteca ou criar.
+- **Spec que dá para testar.** Requisitos no formato "Quando X, o app deve Y", conferidos em 6 critérios de qualidade
+  antes de você aprovar.
+- **Duas cotas trabalhando.** As tarefas vão para o Gemini e para o Claude que vêm no Google AI Pro; a cota do Claude Code
+  fica para coordenar, revisar e as tarefas sensíveis.
+- **Um agente revisa o outro.** O que o Gemini fez, o Claude revisa; o que o Claude fez, o Gemini revisa. Os achados
+  viram uma lista e são corrigidos em no máximo 3 rodadas.
+- **Mínimo, mas completo.** A menor solução que resolve tudo — sem abstração "para depois", sem cortar teste,
+  validação nem segurança.
+- **Nada se perde no `/clear`.** Todo o estado fica em `docs/` do projeto; dá para trocar de ferramenta (Claude Code ↔
+  Antigravity) no meio do caminho.
+- **Seguro por padrão.** Hook que impede os agentes de ler `.env`, certificados e chaves; push e Release só com o seu OK.
+- **App sem "cara de IA".** Direção visual definida no plano e revisão visual no fim.
 
-A metodologia completa está em [docs/METODOLOGIA.md](docs/METODOLOGIA.md).
+## Claude e Gemini em mutirão
+| Trabalho | Quem faz | Cota usada |
+|---|---|---|
+| Spec e plano (julgamento) | Claude Opus (no Claude Code ou no Antigravity) | qualquer uma |
+| Tarefa comum do plano | Claude Sonnet 5.5 via Antigravity (`executor-agy`) | Google AI Pro |
+| Tarefa mecânica ou tela web `(G)` | Gemini via Antigravity (`executor-agy`) | Google AI Pro |
+| Tarefa sensível `(C)`: arquitetura, segurança | Claude Sonnet do Claude Code (`implementador`) | Claude |
+| Mapear código, escrever docs, pesquisar | Gemini (`executor-agy`) | Google AI Pro |
+| Coordenar, ler diffs, decidir | Conversa principal do Claude Code | Claude |
+
+Acabou uma cota? O `executor-agy` troca de grupo sozinho (Gemini ↔ Claude do Antigravity) e, sem nada no Google, a
+tarefa volta para o Claude Code. Sem o Antigravity instalado, tudo funciona só com o Claude Code.
 
 ## Como instalar
 
-**Opção 1 — Windows, sem CLI (copia para `~\.claude` e, se existir, para o Antigravity em `~\.gemini\config`):**
+**Como plugin do Claude Code (qualquer sistema):**
+```
+/plugin marketplace add Enildo-Martins/mutirao
+/plugin install mutirao@mutirao
+```
+No modo plugin os comandos têm prefixo: `/mutirao:ideia`, `/mutirao:plano`...
+
+**Windows, Claude Code + Antigravity (sem CLI):**
 ```powershell
-git clone https://github.com/Enildo-Martins/metodo-apps.git
-cd metodo-apps
+git clone https://github.com/Enildo-Martins/mutirao.git
+cd mutirao
 .\scripts\Instalar.ps1
 ```
-Para atualizar, rode de novo após `git pull`. Para desinstalar: `.\scripts\Instalar.ps1 -Remover`.
-Suas regras pessoais (por padrão o `AGENTS.md` da pasta acima do repositório) são copiadas para o Antigravity junto
-com as da metodologia; rode o script de novo sempre que editá-las. Só Claude Code: `-SemAntigravity`.
+Copia as skills e agentes para `~\.claude` e, se existir, para o Antigravity (`~\.gemini\config`). Para atualizar,
+rode de novo após `git pull`; para desinstalar, `-Remover`; só Claude Code, `-SemAntigravity`. Suas regras pessoais
+(por padrão o `AGENTS.md` da pasta acima do repositório) vão junto para o Antigravity.
 
-**Opção 2 — como plugin (Claude Code no terminal):**
-```
-/plugin marketplace add Enildo-Martins/metodo-apps
-/plugin install metodo-apps@metodo-apps
-```
-No modo plugin os comandos ficam com prefixo: `/metodo-apps:ideia`, `/metodo-apps:plano`...
-
-Depois, veja as [skills de terceiros recomendadas](docs/SKILLS-TERCEIROS.md) (frontend-design, Impeccable, Context7...).
+**Opcional, para usar a cota do Google:** Antigravity com o plano Google AI Pro e a CLI
+`agy` no `PATH` (`agy usage` mostra a cota). Veja também as [skills de terceiros recomendadas](docs/SKILLS-TERCEIROS.md).
 
 ## Como usar
+Abra o Claude Code numa pasta vazia e digite `/novo-projeto`. Daí em diante, `/processo` sempre diz o próximo passo.
+
 | Comando | Quando |
 |---|---|
 | `/processo` | "Onde parei? Qual o próximo passo?" |
-| `/novo-projeto` | Começar um app do zero (cria pasta, Git, CI, docs e chama `/ideia`) |
-| `/ideia` | Transformar a ideia em escopo de MVP |
+| `/novo-projeto` | Começar um app do zero (pasta, Git, CI, docs) e seguir para `/ideia` |
+| `/ideia` | Transformar a ideia em escopo de MVP, com perguntas curtas |
 | `/reaproveitar` | Ver se já existe algo pronto antes de codar |
 | `/spec` | Escrever requisitos testáveis |
 | `/plano` | Stack, arquitetura, direção visual e tarefas |
 | `/mudanca` | Funcionalidade nova num projeto que já existe |
-| `/desenvolver` | Executar as tarefas uma a uma |
-| `/revisar` | Testes, critérios, revisão de código, segurança e visual |
-| `/entregar` | Versão, CHANGELOG, README, Release |
+| `/desenvolver` | Executar as tarefas (em paralelo quando dá) |
+| `/revisar` | Testes, critérios, revisão cruzada, segurança, visual e ciclo de correção |
+| `/entregar` | Versão, CHANGELOG, README, GitHub Release |
 
 Bug pequeno não precisa de nada disso: plan mode → corrigir → testar → commit.
+
+**Três trilhas pelo tamanho:** bug (direto), funcionalidade (`/mudanca`) e projeto novo (todas as fases).
+Você aprova o escopo, o veredito de reaproveitamento, a spec, o plano e o push/Release — o resto anda sozinho.
 
 ## Estrutura do projeto
 | Pasta/arquivo | O que tem |
 |---|---|
 | `.claude-plugin/` | Manifesto do plugin e do marketplace |
-| `skills/<fase>/SKILL.md` | Uma skill por fase, com o modelo de documento ao lado (`IDEIA.md`, `SPEC.md`...) |
-| `skills/novo-projeto/modelos/` | `comum/` (README, AGENTS.md + CLAUDE.md, CHANGELOG, licença, workflow de segurança) e `stacks/` (dotnet, web, python, mobile) |
-| `agents/` | Agentes com modelo fixo, incluindo o `executor-gemini` |
+| `skills/<fase>/SKILL.md` | Uma skill por fase, com o modelo de documento ao lado (`IDEIA.md`, `SPEC.md`, `PLANO.md`...) |
+| `skills/novo-projeto/modelos/` | `comum/` (README, AGENTS.md + CLAUDE.md, CHANGELOG, licença, workflow de segurança) e `stacks/` (.NET, web, Python, Flutter) |
+| `agents/` | `explorador` (Haiku), `pesquisador`, `implementador`, `verificador` (Sonnet) e `executor-agy` (ponte para o Antigravity) |
 | `hooks/` | Hook `protege-segredos` (Claude Code e Antigravity) |
 | `regras/AGENTS.md` | Regras da metodologia para qualquer agente (instaladas no Antigravity) |
 | `scripts/Instalar.ps1` | Instalação no Windows sem CLI |
-| `docs/` | Metodologia e skills de terceiros recomendadas |
+| `docs/` | Metodologia completa e skills de terceiros recomendadas |
+
+## Contribuindo
+Ideias, relatos de uso e pull requests são bem-vindos. Abra uma issue contando o que funcionou e o que travou no seu
+fluxo — principalmente com outras stacks e outros agentes.
 
 ## Créditos
 Nenhum código foi copiado; as ideias abaixo inspiraram o processo.

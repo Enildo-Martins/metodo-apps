@@ -1,6 +1,6 @@
 ---
 name: entregar
-description: Fases 6 e 7 da metodologia metodo-apps (versão e entrega). Faz merge na main, define a versão SemVer, atualiza CHANGELOG e README (print, instalação, créditos), garante o script de instalação, cria a tag e, com autorização, publica o push e o GitHub Release com o executável ou pacote. Use quando a revisão estiver aprovada e o usuário pedir para lançar, publicar, versionar, gerar release ou entregar o app.
+description: Fases 6 e 7 da metodologia Mutirão (versão e entrega). Faz merge na main, define a versão SemVer, atualiza CHANGELOG e README (print, instalação, créditos), garante o script de instalação, cria a tag e, com autorização, publica o push e o GitHub Release com o executável ou pacote. Use quando a revisão estiver aprovada e o usuário pedir para lançar, publicar, versionar, gerar release ou entregar o app.
 ---
 
 # Versão e entrega (fases 6–7)
@@ -19,6 +19,8 @@ Push, Release e qualquer coisa pública **só com o OK explícito do usuário** 
 - `CHANGELOG.md`: mova "Não lançado" para `## [X.Y.Z] - AAAA-MM-DD` com Adicionado / Alterado / Corrigido.
 
 ## 3. README (em português, seguindo o AGENTS.md)
+O rascunho do README, do CHANGELOG e das notas do Release pode ser feito pelo `executor-agy` (modo `documentar`,
+cota do Google); você confere e ajusta.
 Nome e descrição + print/GIF, funcionalidades, como instalar e usar (comandos prontos), estrutura, **créditos** (tabela:
 projeto/biblioteca/ícone/fonte, link, autor, uso, licença — inclua as referências do `docs/PESQUISA.md`), licença.
 Em fork: deixe claro o que é do autor original e o que foi alterado.

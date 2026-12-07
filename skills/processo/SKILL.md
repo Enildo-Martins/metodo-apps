@@ -1,6 +1,6 @@
 ---
 name: processo
-description: Diz em que fase o projeto está e qual é o próximo passo da metodologia metodo-apps (ideia, reaproveitamento, spec, plano, desenvolvimento, revisão, entrega). Use quando o usuário perguntar "e agora?", "qual o próximo passo", "onde parei", ao retomar um projeto, ou quando não estiver claro qual trilha (rápida, funcionalidade, projeto novo) usar.
+description: Diz em que fase o projeto está e qual é o próximo passo da metodologia Mutirão (ideia, reaproveitamento, spec, plano, desenvolvimento, revisão, entrega). Use quando o usuário perguntar "e agora?", "qual o próximo passo", "onde parei", ao retomar um projeto, ou quando não estiver claro qual trilha (rápida, funcionalidade, projeto novo) usar.
 ---
 
 # Processo: onde estou e o que vem agora
@@ -31,7 +31,9 @@ Olhe só a existência e o cabeçalho dos arquivos (não leia tudo):
 Em 2–4 linhas: trilha, fase atual, o que falta nela e o comando do próximo passo. Se o contexto da conversa estiver
 grande, sugira `/clear` antes da próxima fase (o estado está em `docs/`).
 
-Se a cota do Claude estiver acabando, lembre que qualquer fase pode continuar no **Antigravity**: abrir a pasta do
-projeto lá e pedir `processo` (as mesmas skills estão instaladas e o estado está em `docs/`).
+**Cota:** rode `agy usage` (ou `~/.gemini/bin/agy.exe usage`) e diga em uma linha quanto sobra no Google (Gemini e
+Claude do Antigravity). O Mutirão gasta essa cota primeiro: tarefas vão para o `executor-agy`, e as fases de julgamento
+(`spec`, `plano`) podem ser feitas no **Antigravity com o Claude Opus 5.5** — abrir a pasta do projeto lá e pedir
+`processo` (as mesmas skills estão instaladas e o estado está em `docs/`).
 
-A metodologia completa está em `docs/METODOLOGIA.md` do repositório metodo-apps.
+A metodologia completa está em `docs/METODOLOGIA.md` do repositório mutirao.

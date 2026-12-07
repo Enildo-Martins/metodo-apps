@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hook PreToolUse do metodo-apps: impede o agente de ler ou editar arquivos de segredo.
+# Hook PreToolUse do Mutirão: impede o agente de ler ou editar arquivos de segredo.
 # Recebe o JSON da chamada pela entrada padrão.
 #   Claude Code:  sem argumentos        -> bloqueia saindo com 2 e explica no stderr
 #   Antigravity:  com --antigravity     -> bloqueia imprimindo {"decision":"deny"} e saindo com 0
@@ -34,7 +34,7 @@ esac
 
 [ "$bloquear" -eq 0 ] && exit 0
 
-motivo="Bloqueado pelo metodo-apps: '$nome' pode conter segredos. Não leia nem edite este arquivo. Use um arquivo de exemplo (.env.example) com valores falsos ou peça ao usuário para editar manualmente."
+motivo="Bloqueado pelo Mutirão: '$nome' pode conter segredos. Não leia nem edite este arquivo. Use um arquivo de exemplo (.env.example) com valores falsos ou peça ao usuário para editar manualmente."
 if [ "$modo" = "antigravity" ]; then
   motivo_json="$(printf '%s' "$motivo" | sed 's/\\/\\\\/g; s/"/\\"/g')"
   printf '{"decision":"deny","reason":"%s"}\n' "$motivo_json"
