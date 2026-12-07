@@ -8,7 +8,11 @@
   O estado fica em `docs/` do projeto (IDEIA, PESQUISA, SPEC, PLANO, mudancas/). A skill `processo` diz o próximo passo.
 - Sempre pesquisar se já existe projeto open source pronto antes de escrever código (skill `reaproveitar`).
 - **Paradas para aprovação do usuário:** escopo da ideia, veredito de reaproveitamento, spec sem `[?]`, plano, push e Release.
-- Tarefas `- [ ]` do PLANO são marcadas `- [x]` no mesmo commit que as conclui.
+- Tarefas `- [ ]` do PLANO são marcadas `- [x]` no mesmo commit que as conclui, com quem fez (`feito: claude|gemini, N tentativas`).
+- **Mínimo, mas completo:** menor solução que resolve a tarefa inteira, reusando o que já existe; nunca cortar teste,
+  validação, tratamento de erro, segurança ou acessibilidade. Fugiu do plano? Avise, não decida sozinho.
+- Revisões ficam em `docs/revisoes/`; o ciclo de correção tem no máximo 3 rodadas antes de voltar ao usuário.
+- Merge só depois de atualizar a branch com a `main` e rodar os testes nela; conflito de Git nunca é resolvido sozinho.
 
 ## Agentes citados nas skills
 As skills mandam chamar os agentes `explorador`, `pesquisador`, `implementador`, `verificador` e `executor-gemini`.

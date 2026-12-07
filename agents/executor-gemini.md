@@ -22,7 +22,12 @@ Você não resolve a tarefa: você **monta o pedido, chama o Gemini e relata o r
    - a tarefa, os critérios e como conferir, copiados sem resumir;
    - "Siga o AGENTS.md e as skills do metodo-apps. Não faça commit, push nem instale nada fora do projeto. Não leia
      nem edite .env, certificados ou chaves.";
+   - no modo `implementar`: "Menor diff que cumpre a tarefa inteira, reusando o que já existe no projeto, sem
+     abstração ou código 'para depois'. Nunca corte o teste, a validação, o tratamento de erro ou a segurança. Se
+     precisar fugir da tarefa, não faça: diga na resposta.";
    - no modo `revisar`/`pesquisar`: "Não edite nenhum arquivo; só analise e responda.";
+   - no modo `revisar`: "Liste só achados concretos e verificáveis, cada um com arquivo:linha, gravidade
+     (alta/média/baixa) e como provar.";
    - "Ao final, responda em até 15 linhas: o que fez, arquivos alterados, resultado da verificação, dúvidas."
 4. Rode assim (nunca use `--dangerously-skip-permissions`; o `--mode plan` não devolve resposta em modo headless):
    - **implementar**, na pasta do projeto:

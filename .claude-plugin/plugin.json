@@ -1,6 +1,6 @@
 {
   "name": "metodo-apps",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Metodologia enxuta para criar apps com o Claude Code: ideia, reaproveitamento de open source, spec, plano, desenvolvimento, revisão (testes, segurança, visual) e entrega, com agentes de modelo fixo para economizar tokens.",
   "author": {
     "name": "Enildo Martins",

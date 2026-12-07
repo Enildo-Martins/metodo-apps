@@ -19,6 +19,19 @@ Melhor modelo para esta fase: Opus (julgamento). Se a conversa estiver no Sonnet
    - Telas/fluxos em lista curta; dados com campos e tipos; regras de negócio numeradas.
 3. Tudo que você não sabe vira `[?] pergunta` no próprio texto. Não invente.
 4. Faça as perguntas dos `[?]` ao usuário, agrupadas (até 4 por vez, com opções). Atualize a spec com as respostas.
-5. Revise: todo item do MVP tem requisito? Algum requisito é vago ("rápido", "bonito", "fácil")? Troque por algo medível.
+5. **Confira a qualidade** de cada requisito nos 6 critérios abaixo (régua do SWEBOK). Cada um é sim ou não, sem meio
+   termo; dúvida razoável é não. Todo "não" cita o trecho da spec (ou diz o que falta) e é corrigido ou vira `[?]`.
+   Nunca preencha uma lacuna com suposição.
+
+   | # | Critério | Pergunta |
+   |---|---|---|
+   | 1 | Claro | Só existe uma leitura possível? (sem "e/ou", "etc.", "alguns", "rápido", "bonito", "fácil") |
+   | 2 | Completo | Diz entradas, saída, caso de erro e caso vazio/extremo? |
+   | 3 | Consistente | Não contradiz outro requisito, regra de negócio, a IDEIA ou o projeto original (fork)? |
+   | 4 | Verificável | Dá para provar com um teste ou um comando/olhar objetivo? |
+   | 5 | Rastreável | Liga-se a um item do MVP (e, em projeto existente, a uma tela, arquivo ou módulo)? |
+   | 6 | Necessário e factível | É preciso para o MVP e cabe no escopo e na plataforma escolhidos? |
+
+   Todo item do MVP tem requisito? Mostre ao usuário só os requisitos que falharam e o que foi ajustado.
 6. Quando não houver `[?]`, mostre o resumo dos requisitos e peça aprovação. Marque `Status: aprovado`.
 7. Próximo passo: `/plano`. Sugira `/clear` antes, se a conversa estiver longa.

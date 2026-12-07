@@ -53,22 +53,39 @@ e compara 3 a 5 candidatos por **licença, atividade, linguagem, cobertura da id
 Requisitos testáveis no formato **"Quando <situação>, o app deve <comportamento>"** (estilo EARS, como no Kiro), telas,
 dados, regras e restrições. Toda dúvida vira `[?]` e é perguntada antes de seguir (como o *clarify* do Spec Kit).
 
+Antes da aprovação, cada requisito é conferido em **6 critérios** (régua do SWEBOK): claro, completo, consistente,
+verificável, rastreável, necessário e factível. Todo "não" cita o trecho e vira correção ou `[?]`.
+
 ### 2. Planejamento
 Feito em plan mode, no Opus. Stack, arquitetura, decisões com o porquê, **direção visual** (cores, fontes,
 espaçamentos, referências — para o app não ter cara de IA) e tarefas pequenas, cada uma com **como conferir**. O plano
-é checado contra o `AGENTS.md` (a "constituição", lida pelo Claude Code e pelo Antigravity).
+termina com **Deixado de fora** e **Risco conhecido** (uma linha cada) e é checado contra o `AGENTS.md` (a
+"constituição", lida pelo Claude Code e pelo Antigravity).
+
+**Mínimo, mas completo** (ideia do ponytail): a solução escolhida é a menor que resolve tudo — primeiro o que já existe
+no projeto, depois a biblioteca padrão, depois dependência já instalada, por último código novo. O corte é na
+solução, nunca no acabamento: teste, validação, tratamento de erro, segurança e acessibilidade sempre ficam.
 
 ### 3. Desenvolvimento
-Branch `feat/...`. Uma tarefa por vez, feita pelo agente `implementador` (Sonnet), que devolve um resumo curto.
+Branch `feat/...`. Uma tarefa por vez, feita pelo agente `implementador` (Sonnet), que devolve um resumo curto com
+`PASSOU`/`FALHOU` e a evidência. Se precisou fugir do plano, ele avisa em vez de decidir sozinho.
 Teste escrito **antes** do código onde houver lógica de negócio; interface é conferida abrindo o app.
-Commit pequeno em português ao fim de cada tarefa, e a tarefa é marcada no PLANO.
+Commit pequeno em português ao fim de cada tarefa, e a tarefa é marcada no PLANO com quem fez e em quantas tentativas
+(`feito: gemini, 2 tentativas`).
 
 ### 4–5. Testes e segurança (`/revisar`)
 1. Testes automáticos e build.
 2. Agente `verificador` confere cada critério da SPEC (ou da mudança) e aponta o que falta.
-3. `/code-review` e `/security-review` (nativos do Claude Code).
-4. gitleaks (segredos) e conferência do `.gitignore`.
+3. `/code-review` e segunda opinião do Gemini, **cruzadas**: o Claude revisa o que o Gemini fez e vice-versa.
+4. `/security-review`, gitleaks (segredos), `.gitignore` e auditor de dependências.
 5. Se tiver interface: revisão visual com print (Impeccable / frontend-design, ver `SKILLS-TERCEIROS.md`).
+
+Os achados viram uma lista numerada em `docs/revisoes/AAAA-MM-DD-branch.md`. Depois vem o **ciclo de correção**:
+corrigir só os itens da lista → reavaliar só esses itens e o que eles quebraram → repetir. No máximo **3 rodadas**;
+se ainda sobrar algo, a revisão fica `escalada` e você decide.
+
+Merge (na entrega ou no fim de uma mudança): a branch é atualizada com a `main`, os testes rodam de novo nela e só então
+o merge acontece. Conflito de Git nunca é resolvido sozinho.
 
 ### 6–7. Versão e entrega (`/entregar`)
 Merge na `main`, versão `vX.Y.Z` (SemVer), `CHANGELOG.md`, script de instalação, GitHub Release com o executável/pacote,
